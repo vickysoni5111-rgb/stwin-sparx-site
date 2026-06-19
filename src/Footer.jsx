@@ -141,43 +141,14 @@ const Footer = () => {
       <div className="footer-bottom">
 
         <p>
-          © 2024 STWIN SPARX Pvt. Ltd. All rights reserved.
+          © 2019 STWIN SPARX Pvt. Ltd. All rights reserved.
         </p>
 
         <div className="footer-bottom-icons">
 
-          <span
-            className={`material-symbols-outlined ${
-              activeIcon === "support"
-                ? "active-footer-icon"
-                : ""
-            }`}
-            onClick={() => setActiveIcon("support")}
-          >
-            support_agent
-          </span>
-
-          <span
-            className={`material-symbols-outlined ${
-              activeIcon === "share"
-                ? "active-footer-icon"
-                : ""
-            }`}
-            onClick={() => setActiveIcon("share")}
-          >
-            share
-          </span>
-
-          <span
-            className={`material-symbols-outlined ${
-              activeIcon === "hub"
-                ? "active-footer-icon"
-                : ""
-            }`}
-            onClick={() => setActiveIcon("hub")}
-          >
-            hub
-          </span>
+        
+       
+        
 
         </div>
 

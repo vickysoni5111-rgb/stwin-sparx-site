@@ -1,0 +1,512 @@
+/* ==========================================================================
+   PREMIUM STYLE ARCHITECTURE WITH SUBTLE LIGHT BLUE TINTS
+   ========================================================================== */
+
+:root {
+  --brand-crimson: #c10c3f;
+  --brand-crimson-hover: #9e0630;
+  --dark-navy: #06153d;
+  --bg-tint-light: #f4f8fc; /* Subtle premium light blue tint background */
+  --text-main: #1d253c;
+  --text-muted: #64738e;
+  --radius-premium: 24px;
+}
+
+.mobile-page-layout {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  background-color: var(--bg-tint-light); /* Whole layout wrapped under light blue tint */
+  color: var(--text-main);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* SECTION HEADERS CONTROL */
+.section-header-center {
+  text-align: center;
+  max-width: 680px;
+  margin: 0 auto 55px auto;
+}
+
+.section-header-center h2 {
+  font-size: 36px;
+  font-weight: 750;
+  color: var(--dark-navy);
+  letter-spacing: -0.5px;
+  margin-bottom: 16px;
+}
+
+.section-header-center p {
+  font-size: 15px;
+  color: var(--text-muted);
+  line-height: 1.6;
+}
+
+/* 1. HERO BLOCK CONTAINER */
+.mobile-hero-section {
+  display: flex;
+  align-items: center;
+  padding: 110px 10%;
+  background: linear-gradient(135deg, #f2f7fc 0%, #edf3fc 100%); /* Elegant light blue shade gradient */
+  gap: 60px;
+}
+
+.mobile-hero-left {
+  flex: 1.1;
+}
+
+.native-badge {
+  background: #fdeef1;
+  color: var(--brand-crimson);
+  padding: 6px 14px;
+  border-radius: 100px;
+  font-size: 13px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 24px;
+}
+
+.mobile-main-heading {
+  font-size: 48px;
+  font-weight: 800;
+  line-height: 1.15;
+  color: var(--dark-navy);
+  letter-spacing: -1px;
+  margin-bottom: 22px;
+}
+
+.mobile-hero-subtext {
+  font-size: 16.5px;
+  line-height: 1.65;
+  color: var(--text-muted);
+  margin-bottom: 35px;
+}
+
+.mobile-hero-actions {
+  display: flex;
+  gap: 16px;
+}
+
+.btn-crimson-action {
+  background-color: var(--brand-crimson);
+  color: #ffffff;
+  border: none;
+  padding: 14px 32px;
+  font-size: 15px;
+  font-weight: 600;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.btn-crimson-action:hover {
+  background-color: var(--brand-crimson-hover);
+}
+
+.btn-outline-action {
+  background: transparent;
+  color: var(--dark-navy);
+  border: 1.5px solid var(--dark-navy);
+  padding: 14px 32px;
+  font-size: 15px;
+  font-weight: 600;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.mobile-hero-right {
+  flex: 0.9;
+  display: flex;
+  justify-content: center;
+}
+
+.phone-wrapper-viewport {
+  max-width: 440px;
+  width: 100%;
+}
+
+.phone-primary-asset {
+  width: 100%;
+  height: auto;
+}
+
+/* 2. CORE ENGINEERING CAPABILITIES */
+.mobile-capabilities-sec {
+  padding: 100px 10%;
+  background-color: #eff5fc; /* Richer soft blue background */
+}
+
+.capabilities-triple-container {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 30px;
+}
+
+.capability-premium-card {
+  background: #ffffff;
+  border-radius: var(--radius-premium);
+  padding: 48px 36px;
+  box-shadow: 0 15px 35px rgba(6, 21, 61, 0.03);
+  border: 1px solid rgba(226, 233, 245, 0.6);
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.capability-premium-card:hover {
+  transform: translateY(-5px);
+}
+
+.cap-icon-box {
+  width: 52px;
+  height: 52px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  margin-bottom: 30px;
+}
+
+.ios-navy-bg { background-color: #04123c; color: #ffffff; }
+.android-crimson-bg { background-color: #c10c3f; color: #ffffff; }
+.cross-purple-bg { background-color: #dbeaff; color: #3b71f7; }
+
+.capability-premium-card h3 {
+  font-size: 21px;
+  font-weight: 700;
+  color: var(--dark-navy);
+  margin-bottom: 14px;
+}
+
+.capability-premium-card p {
+  font-size: 14px;
+  line-height: 1.65;
+  color: var(--text-muted);
+}
+
+/* 3. WHY CHOOSE OUR MOBILE EXPERTISE */
+.mobile-why-choose-sec {
+  padding: 110px 10%;
+  background-color: var(--bg-tint-light);
+}
+
+.why-choose-grid {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: 65px;
+  align-items: center;
+}
+
+/* Clean Mosaic Staggered Matrix Layout */
+.collage-left-visual-matrix {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.collage-column-stream {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.collage-column-stream.dynamic-offset {
+  margin-top: 40px;
+}
+
+.matrix-img {
+  width: 100%;
+  border-radius: var(--radius-premium);
+  object-fit: cover;
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.07);
+}
+
+.matrix-img.long-tile { height: 290px; }
+.matrix-img.short-tile { height: 190px; }
+
+.why-choose-right-content h2 {
+  font-size: 36px;
+  font-weight: 750;
+  color: var(--dark-navy);
+  letter-spacing: -0.5px;
+  margin-bottom: 35px;
+}
+
+.value-points-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+.value-row-item {
+  display: flex;
+  gap: 20px;
+  align-items: flex-start;
+}
+
+.val-icon-circle {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  flex-shrink: 0;
+  box-shadow: 0 4px 12px rgba(6, 21, 61, 0.12);
+}
+
+.crimson-bg-icon { background-color: #c10c3f; color: white; }
+.navy-bg-icon { background-color: #04123c; color: white; }
+.deep-dark-bg-icon { background-color: #010618; color: white; }
+
+.val-text-block h4 {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--dark-navy);
+  margin-bottom: 6px;
+}
+
+.val-text-block p {
+  font-size: 14.5px;
+  color: var(--text-muted);
+  line-height: 1.55;
+}
+
+/* 4. TECH STACK SECTOR */
+.mobile-techstack-section {
+  background-color: #02071a;
+  padding: 95px 10%;
+  color: #ffffff;
+}
+
+.tech-stack-inner-wrap {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 60px;
+}
+
+.tech-stack-left-heading {
+  flex: 0.8;
+}
+
+.tech-stack-left-heading h2 {
+  font-size: 36px;
+  font-weight: 700;
+  margin-bottom: 16px;
+}
+
+.tech-stack-left-heading p {
+  color: #92a1ba;
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+.mobile-tech-matrix-grid {
+  flex: 1.2;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+
+.m-tech-box {
+  background-color: #0a132e;
+  border-radius: 16px;
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  transition: background 0.2s ease;
+}
+
+.m-tech-box:hover {
+  background-color: #111e44;
+}
+
+.m-tech-box .m-svg {
+  font-size: 32px;
+  color: #ffffff;
+}
+
+.m-tech-box span {
+  font-size: 14px;
+  font-weight: 500;
+  color: #e2eaf5;
+}
+
+/* 5. EXECUTION BLUEPRINT SECTOR */
+.mobile-blueprint-section {
+  padding: 110px 10%;
+  background-color: #eff5fc;
+}
+
+.blueprint-timeline-wrapper {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 20px;
+  position: relative;
+  margin-top: 65px;
+}
+
+.timeline-horizontal-line {
+  position: absolute;
+  top: 25px; left: 0; right: 0;
+  height: 2px;
+  background-color: #e1e9f3;
+  z-index: 1;
+}
+
+.blueprint-node {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+}
+
+.node-circle-num {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  background-color: #ffffff;
+  border: 2px solid #e1e9f3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 15px;
+  font-weight: 700;
+  color: #94a3b8;
+  margin: 0 auto 22px auto;
+}
+
+.node-active-crimson .high-crimson {
+  background-color: var(--brand-crimson);
+  border-color: var(--brand-crimson);
+  color: #ffffff;
+  box-shadow: 0 4px 15px rgba(193, 12, 63, 0.35);
+}
+
+.blueprint-node h3 {
+  font-size: 16.5px;
+  font-weight: 700;
+  color: var(--dark-navy);
+  margin-bottom: 8px;
+}
+
+.blueprint-node p {
+  font-size: 13.5px;
+  color: var(--text-muted);
+  line-height: 1.5;
+  padding: 0 6px;
+}
+
+/* 6. PREMIUM TESTIMONIAL */
+.mobile-testimonial-premium-section {
+  padding: 110px 10%;
+  background-color: var(--bg-tint-light);
+}
+
+.testimonial-card-frame {
+  max-width: 840px;
+  margin: 0 auto;
+  background-color: #ffffff;
+  border-radius: var(--radius-premium);
+  padding: 60px;
+  text-align: center;
+  box-shadow: 0 12px 45px rgba(6, 21, 61, 0.04);
+  position: relative;
+}
+
+.quote-mark-icon-right {
+  position: absolute;
+  top: 40px; right: 50px;
+  font-size: 70px;
+  color: #f1f5f9;
+  font-family: Georgia, serif;
+  line-height: 1;
+}
+
+.user-avatar-centered {
+  width: 68px;
+  height: 68px;
+  border-radius: 50%;
+  overflow: hidden;
+  margin: 0 auto 24px auto;
+}
+
+.user-avatar-centered img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+}
+
+.testimonial-core-quote {
+  font-size: 19px;
+  line-height: 1.75;
+  color: var(--dark-navy);
+  font-weight: 500;
+  margin-bottom: 28px;
+}
+
+.testimonial-user-credentials h4 {
+  font-size: 16.5px;
+  font-weight: 700;
+  color: var(--dark-navy);
+  margin-bottom: 4px;
+}
+
+.testimonial-user-credentials span {
+  font-size: 14px;
+  color: var(--text-muted);
+}
+
+/* 7. BOTTOM CALL TO ACTION */
+.mobile-cta-bottom-block {
+  padding: 110px 10%;
+  text-align: center;
+  background: linear-gradient(180deg, #ffffff 0%, #edf3fc 100%);
+}
+
+.mobile-cta-bottom-block h2 {
+  font-size: 42px;
+  font-weight: 800;
+  color: var(--dark-navy);
+  margin-bottom: 18px;
+}
+
+.mobile-cta-bottom-block p {
+  font-size: 16.5px;
+  color: var(--text-muted);
+  margin-bottom: 35px;
+}
+
+.btn-crimson-action-large {
+  background-color: var(--brand-crimson);
+  color: white;
+  border: none;
+  padding: 16px 44px;
+  font-size: 16px;
+  font-weight: 600;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.btn-crimson-action-large:hover {
+  background-color: var(--brand-crimson-hover);
+}
+
+/* RESPONSIVE LAYOUT BREAKPOINTS */
+@media (max-width: 992px) {
+  .mobile-hero-section, .why-choose-grid, .tech-stack-inner-wrap {
+    flex-direction: column;
+    text-align: center;
+  }
+  .mobile-hero-actions { justify-content: center; }
+  .capabilities-triple-container { grid-template-columns: 1fr; }
+  .mobile-tech-matrix-grid { grid-template-columns: repeat(2, 1fr); }
+  .blueprint-timeline-wrapper { grid-template-columns: 1fr; gap: 40px; }
+  .timeline-horizontal-line { display: none; }
+  .collage-left-visual-matrix { max-width: 480px; margin: 0 auto; }
+  .collage-column-stream.dynamic-offset { margin-top: 0; }
+}

@@ -667,71 +667,74 @@ body{
 /* =========================
    STATS SECTION
 ========================= */
+/* STATS SECTION */
 
 .stats-section{
-  max-width: 1300px;
-  margin: 50px auto 70px;
-  padding: 0 25px;
+  max-width:1300px;
+  margin:50px auto 80px;
+  padding:0 20px;
 
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: 18px;
-  flex-wrap: wrap;
+  display:grid;
+  grid-template-columns:repeat(5, 1fr);
+  gap:20px;
 }
 
 .stat-card{
-  width: 180px;
-  height: 110px;
+  width:100%;
+  min-height:180px;
 
-  background: #ffffff;   /* White Card */
-  border-radius: 16px;
+  background:#fff;
 
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
+  border:1px solid #edf2f7;
+  border-radius:24px;
 
-  border: 1px solid #edf1f7;
-  box-shadow: 0 4px 12px rgba(0,0,0,0.04);
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
 
-  transition: 0.3s ease;
+  cursor:pointer;
+
+  transition:all .3s ease;
 }
 
-.stat-card:hover{
-  transform: translateY(-5px);
-  box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+.stat-card:hover,
+.stat-card:active{
+  border:1px solid rgba(59,130,246,.30);
+
+  box-shadow:
+  0 8px 25px rgba(59,130,246,.12);
+
+  transform:translateY(-4px);
 }
 
 .stat-icon{
-  font-size: 18px !important;
-  margin-bottom: 8px;
-  color: #56607d;
+  font-size:24px !important;
+  margin-bottom:12px;
 }
 
 .stat-card h3{
-  font-size: 18px;
-  font-weight: 800;
-  color: #2f3956;
-  margin: 0;
-  line-height: 1;
+  font-size:38px;
+  font-weight:800;
+  color:#1e2b5c;
+  margin-bottom:8px;
 }
 
 .stat-card p{
-  margin-top: 6px;
-  font-size: 10px;
-  font-weight: 600;
-  color: #98a2b3;
-  letter-spacing: .2px;
+  font-size:15px;
+  font-weight:500;
+  color:#8a94a6;
+  text-align:center;
 }
 
 /* Tablet */
 
 @media(max-width:992px){
 
-  .stat-card{
-    width:160px;
+  .stats-section{
+    grid-template-columns:repeat(3,1fr);
   }
+
 }
 
 /* Mobile */
@@ -739,14 +742,18 @@ body{
 @media(max-width:768px){
 
   .stats-section{
-    display:grid;
     grid-template-columns:repeat(2,1fr);
     gap:15px;
   }
 
   .stat-card{
-    width:100%;
+    min-height:150px;
   }
+
+  .stat-card h3{
+    font-size:30px;
+  }
+
 }
 
 /* Small Mobile */
@@ -756,8 +763,131 @@ body{
   .stats-section{
     grid-template-columns:1fr;
   }
-}
-.home-page{
-  background:#f5f7fd;
+
 }
 
+/* FLOATING WHATSAPP */
+
+.whatsapp-float{
+  position: fixed;
+  bottom: 25px;
+  right: 25px;
+  width: 60px;
+  height: 60px;
+  background: #25D366;
+  color: #fff;
+
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  font-size: 34px;
+  text-decoration: none;
+
+  box-shadow: 0 8px 25px rgba(37,211,102,.35);
+
+  z-index: 9999;
+
+  animation: floatWhatsapp 2s ease-in-out infinite;
+  transition: .3s;
+}
+
+.whatsapp-float:hover{
+  transform: scale(1.08);
+}
+
+@keyframes floatWhatsapp{
+  0%{
+    transform: translateY(0px);
+  }
+  50%{
+    transform: translateY(-8px);
+  }
+  100%{
+    transform: translateY(0px);
+  }
+}
+
+@media(max-width:768px){
+
+  .whatsapp-float{
+    width:55px;
+    height:55px;
+    font-size:30px;
+    bottom:20px;
+    right:20px;
+  }
+
+}
+.service-card{
+  background:#fff;
+  border:1px solid #edf2f7;
+
+  border-radius:22px;
+
+  padding:28px;
+
+  min-height:260px;
+  height:260px;
+
+  display:flex;
+  flex-direction:column;
+
+  cursor:pointer;
+
+  transition:.3s ease;
+}
+.service-card:hover{
+  transform:translateY(-5px);
+
+  border:1px solid rgba(37,99,235,.25);
+
+  box-shadow:
+  0 8px 20px rgba(37,99,235,.08);
+}
+.service-card.active{
+
+  background:#071952;
+
+  border:1px solid rgba(96,165,250,.35);
+
+  box-shadow:
+  0 10px 25px rgba(37,99,235,.15);
+}
+.card,
+.product-card,
+.explore-card,
+.my-card{
+  border-radius:22px;
+  min-height:250px;
+  height:100%;
+  overflow:hidden;
+
+  transition:.3s;
+}
+@media(max-width:768px){
+
+  .services-grid{
+    grid-template-columns:1fr;
+  }
+
+  .service-card{
+    width:100%;
+    min-height:auto;
+    height:auto;
+  }
+
+}
+
+.card {
+  border-radius: 18px;
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+
+.card:hover,
+.card:active {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 25px rgba(59, 130, 246, 0.25);
+}

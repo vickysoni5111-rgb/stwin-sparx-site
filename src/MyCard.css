@@ -5,361 +5,160 @@
 .mycard-section {
   max-width: 1250px;
   margin: 60px auto;
-  padding: 0 20px;
+  padding: 20px 20px;        /* Top-bottom padding add kiya */
 
   display: flex;
   flex-direction: row;
   justify-content: center;
-  align-items: center;
-  gap: 18px;
-
-  flex-wrap: nowrap;
-  overflow-x: auto; /* Screen choti hone par horizontal scroll aayega */
-  padding-bottom: 20px;
-}
-
-/* Scrollbar styling */
-.mycard-section::-webkit-scrollbar {
-  height: 6px;
-}
-.mycard-section::-webkit-scrollbar-thumb {
-  background: #eef0f6;
-  border-radius: 10px;
-}
-
-/* CARD */
-
-.mycard-box {
-  flex: 0 0 185px; /* Fixed width taaki cards dab na jayein */
-  height: 120px;
-
-  background: #ffffff;
-  border-radius: 18px;
-
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-
-  border: 1px solid #eef0f6;
-  transition: 0.3s ease;
-}
-
-.mycard-box:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 10px 22px rgba(0, 0, 0, 0.08);
-}
-
-/* ICON */
-
-.mycard-icon {
-  font-size: 22px !important;
-  margin-bottom: 10px;
-}
-
-.mc-blue { color: #3f4768; }
-.mc-pink { color: #e63b67; }
-
-/* VALUE */
-
-.mycard-box h3 {
-  margin: 0;
-  font-size: 15px;
-  font-weight: 800;
-  color: #2f3654;
-  line-height: 1;
-}
-
-/* LABEL */
-
-.mycard-box p {
-  margin-top: 5px;
-  font-size: 8px;
-  font-weight: 600;
-  color: #9aa2b8;
-}
-
-/* ===========================
-   MOBILE RESPONSIVE
-=========================== */
-
-@media (max-width: 768px) {
-  .mycard-section {
-    justify-content: flex-start; /* Mobile par start se dikhega */
-    padding: 0 15px;
-  }
-  
-  .mycard-box {
-    flex: 0 0 160px; /* Mobile par width thodi kam ki hai fitting ke liye */
-    height: 110px;
-  }
-  
-  .mycard-box h3 {
-    font-size: 14px;
-  }
-}
-/* ===========================
-   MY CARD SECTION
-=========================== */
-
-.mycard-section {
-  max-width: 1250px;
-  margin: 60px auto;
-  padding: 0 20px;
-
-  display: flex;
-  flex-direction: row;
-  justify-content: center;
-  align-items: center;
-  gap: 18px;
-
-  flex-wrap: nowrap;
-  overflow-x: auto; 
-  padding-bottom: 20px;
-}
-
-/* Scrollbar styling */
-.mycard-section::-webkit-scrollbar {
-  height: 6px;
-}
-.mycard-section::-webkit-scrollbar-thumb {
-  background: #eef0f6;
-  border-radius: 10px;
-}
-
-/* CARD - Bada size jaisa aapne pucha tha */
-.mycard-box {
-  flex: 0 0 250px; 
-  height: 280px;
-
-  background: #ffffff;
-  border-radius: 18px;
-
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-
-  border: 1px solid #eef0f6;
-  transition: 0.3s ease;
-}
-
-.mycard-box:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 10px 22px rgba(0, 0, 0, 0.08);
-}
-
-/* ICON */
-
-.mycard-icon {
-  font-size: 30px !important;
-  margin-bottom: 15px;
-}
-
-.mc-blue { color: #3f4768; }
-.mc-pink { color: #e63b67; }
-
-/* VALUE */
-
-.mycard-box h3 {
-  margin: 0;
-  font-size: 22px;
-  font-weight: 800;
-  color: #2f3654;
-  line-height: 1;
-}
-
-/* LABEL */
-
-.mycard-box p {
-  margin-top: 10px;
-  font-size: 14px;
-  font-weight: 600;
-  color: #9aa2b8;
-}
-
-/* ===========================
-   MOBILE RESPONSIVE
-=========================== */
-
-@media (max-width: 768px) {
-  .mycard-section {
-    justify-content: flex-start;
-    padding: 0 15px;
-  }
-  
-  .mycard-box {
-    flex: 0 0 200px; /* Mobile par thoda adjust kiya taaki scroll ho sake */
-    height: 240px;
-  }
-}/* ===========================
-   MY CARD SECTION
-=========================== */
-
-.mycard-section {
-  max-width: 1250px;
-  margin: 60px auto;
-  padding: 0 20px;
-
-  display: flex;
-  flex-direction: row;
-  justify-content: center;
-  align-items: center;
-  gap: 18px;
-
-  flex-wrap: nowrap;
-  overflow-x: auto; 
-  padding-bottom: 20px;
-}
-
-/* Scrollbar styling */
-.mycard-section::-webkit-scrollbar {
-  height: 6px;
-}
-.mycard-section::-webkit-scrollbar-thumb {
-  background: #eef0f6;
-  border-radius: 10px;
-}
-
-/* CARD - Bada size jaisa aapne pucha tha */
-.mycard-box {
-  flex: 0 0 250px; 
-  height: 280px;
-
-  background: #ffffff;
-  border-radius: 18px;
-
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-
-  border: 1px solid #eef0f6;
-  transition: 0.3s ease;
-}
-
-.mycard-box:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 10px 22px rgba(0, 0, 0, 0.08);
-}
-
-/* ICON */
-
-.mycard-icon {
-  font-size: 30px !important;
-  margin-bottom: 15px;
-}
-
-.mc-blue { color: #3f4768; }
-.mc-pink { color: #e63b67; }
-
-/* VALUE */
-
-.mycard-box h3 {
-  margin: 0;
-  font-size: 22px;
-  font-weight: 800;
-  color: #2f3654;
-  line-height: 1;
-}
-
-/* LABEL */
-
-.mycard-box p {
-  margin-top: 10px;
-  font-size: 14px;
-  font-weight: 600;
-  color: #9aa2b8;
-}
-
-/* ===========================
-   MOBILE RESPONSIVE
-=========================== */
-
-@media (max-width: 768px) {
-  .mycard-section {
-    justify-content: flex-start;
-    padding: 0 15px;
-  }
-  
-  .mycard-box {
-    flex: 0 0 200px; /* Mobile par thoda adjust kiya taaki scroll ho sake */
-    height: 240px;
-  }
-}
-/* ===========================
-   MY CARD SECTION
-=========================== */
-
-.mycard-section {
-  max-width: 1250px;
-  margin: 60px auto;
-  padding: 0 20px;
-
-  display: flex;
-  flex-direction: row;
-  justify-content: center;
-  align-items: center;
+  align-items: stretch;      /* Cards equal height honge */
   gap: 18px;
 
   flex-wrap: nowrap;
   overflow-x: auto;
-  
-  /* Yahan se padding-bottom: 20px; hata diya hai */
-  padding-bottom: 0; 
+  overflow-y: visible;       /* Cards upar neeche clip na hon */
+
+  scrollbar-width: none;
 }
 
-/* Scrollbar ko bhi hide kar sakte hain agar aapko wo line nahi chahiye */
 .mycard-section::-webkit-scrollbar {
-  display: none; /* Scrollbar hide ho jayega */
+  display: none;
+}
+
+/* ===========================
+   CARD
+=========================== */
+
+.mycard-box {
+  flex: 1 1 0;
+  min-width: 180px;
+  max-width: 250px;
+  min-height: 220px;         /* Fixed height ki jagah min-height */
+  height: auto;              /* Auto height */
+
+  background: #ffffff;
+  border-radius: 18px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 30px 20px;        /* Andar se breathing room */
+
+  border: 1px solid #eef0f6;
+  box-sizing: border-box;
+  transition: all 0.3s ease;
+  cursor: pointer;
+
+  overflow: visible;         /* Shadow clip nahi hogi */
+}
+
+/* ACTIVE STATE */
+
+.mycard-box.active {
+  border: 2px solid #2563eb;
+  box-shadow:
+    0 0 20px rgba(37, 99, 235, 0.25),
+    0 10px 25px rgba(37, 99, 235, 0.15);
+}
+
+/* HOVER EFFECT */
+
+.mycard-box:hover {
+  transform: translateY(-5px);
+  border: 1px solid rgba(59, 130, 246, 0.25);
+  box-shadow:
+    0 0 25px rgba(59, 130, 246, 0.20),
+    0 10px 25px rgba(59, 130, 246, 0.15);
+}
+
+/* ===========================
+   ICON
+=========================== */
+
+.mycard-icon {
+  font-size: 28px !important;
+  margin-bottom: 12px;
+}
+
+.mc-blue { color: #3f4768; }
+.mc-pink { color: #e63b67; }
+
+/* ===========================
+   VALUE
+=========================== */
+
+.mycard-box h3 {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 800;
+  color: #2f3654;
+  line-height: 1;
+}
+
+/* ===========================
+   LABEL
+=========================== */
+
+.mycard-box p {
+  margin: 8px 0 0;
+  font-size: 13px;
+  font-weight: 600;
+  color: #9aa2b8;
 }
 
 /* ===========================
    MOBILE RESPONSIVE
 =========================== */
 
-@media (max-width: 768px) {
+@media (max-width: 968px) {
+  .mycard-section {
+    flex-wrap: wrap; /* टैबलेट पर ओवरफ्लो रोकने के लिए रैप किया */
+    justify-content: center;
+  }
+}
 
-  .mycard-section{
+@media (max-width: 768px) {
+  .mycard-section {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
     gap: 15px;
-
-    padding: 0 15px;
+    padding: 15px;
     overflow-x: hidden;
+    overflow-y: visible;
     max-width: 100%;
   }
 
-  .mycard-box{
+  .mycard-box {
     width: 100%;
-    height: 180px;
+    min-height: 160px;
+    height: auto;
     flex: unset;
+    min-width: unset;
+    max-width: unset;
+    padding: 24px 16px;
   }
 
-  .mycard-icon{
-    font-size: 26px !important;
+  .mycard-icon {
+    font-size: 24px !important;
   }
 
-  .mycard-box h3{
+  .mycard-box h3 {
     font-size: 20px;
   }
 
-  .mycard-box p{
+  .mycard-box p {
     font-size: 12px;
   }
-
 }
 
 /* Extra Small Mobile */
 
-@media (max-width: 480px){
-
-  .mycard-section{
-    grid-template-columns: 1fr;
+@media (max-width: 480px) {
+  .mycard-section {
+    grid-template-columns: 1fr; /* सिंगल कॉलम लेआउट */
   }
 
-  .mycard-box{
-    height: 160px;
+  .mycard-box {
+    min-height: 140px;
   }
-
 }

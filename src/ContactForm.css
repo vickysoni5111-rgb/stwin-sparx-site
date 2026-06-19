@@ -1,0 +1,209 @@
+/* ======================
+   POPUP OVERLAY
+====================== */
+.popup-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.55);
+  backdrop-filter: blur(8px);
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+/* ======================
+   POPUP CONTAINER
+====================== */
+.popup-container {
+  width: 100%;
+  max-width: 760px;
+  background: #fff;
+  border-radius: 18px;
+  padding: 40px;
+  position: relative;
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.08);
+  animation: popupShow .3s ease;
+  max-height: 90vh; /* फॉर्म पूरा खुलेगा और स्क्रीन से बाहर नहीं जाएगा */
+  overflow-y: auto;  /* छोटी स्क्रीन पर फॉर्म के अंदर स्क्रॉल चालू रहेगा */
+}
+
+@keyframes popupShow {
+  from {
+    opacity: 0;
+    transform: scale(.9);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* ======================
+   CLOSE BUTTON & TAG
+====================== */
+.close-btn {
+  position: absolute;
+  top: 15px;
+  right: 20px;
+  border: none;
+  background: none;
+  font-size: 24px;
+  cursor: pointer;
+  z-index: 10;
+}
+
+.contact-tag {
+  display: inline-block;
+  padding: 6px 14px;
+  background: #ffe8ef;
+  color: #e11d48;
+  border-radius: 30px;
+  font-size: 11px;
+  font-weight: 700;
+  margin-bottom: 18px;
+}
+
+.contact-subtitle {
+  color: #666;
+  font-size: 14px;
+  margin-bottom: 10px;
+}
+
+/* ======================
+   CONTACT FORM LAYOUT
+====================== */
+.contact-form {
+  display: grid;
+  grid-template-columns: 1fr 1fr; /* डेस्कटॉप पर 2 कॉलम */
+  gap: 18px;
+  margin-top: 20px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+}
+
+.form-group label {
+  margin-bottom: 8px;
+  font-weight: 600;
+  font-size: 14px;
+  color: #222;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+  padding: 14px;
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+  outline: none;
+  font-size: 14px;
+  background: #fff;
+  width: 100%;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  border-color: #2563eb;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+}
+
+.full-width {
+  grid-column: 1 / 3; /* डेस्कटॉप पर पूरी विड्थ लेगा */
+}
+
+/* ======================
+   PHONE NUMBER FIELD
+====================== */
+.phone-wrapper {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  gap: 10px;
+}
+
+.country-code {
+  width: 130px;
+  height: 48px; /* इनपुट के साथ अलाइन करने के लिए */
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+  padding: 0 10px;
+  font-size: 14px;
+  outline: none;
+  background: #fff;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.phone-input {
+  flex: 1;
+  height: 48px;
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+  padding: 0 15px;
+  font-size: 14px;
+  outline: none;
+}
+
+/* ======================
+   SUBMIT BUTTON
+====================== */
+.submit-btn {
+  grid-column: 1 / 3; /* डेस्कटॉप पर बटन पूरी चौड़ाई लेगा */
+  width: 100%;
+  height: 54px;
+  border: none;
+  border-radius: 10px;
+  color: #fff;
+  font-weight: 600;
+  cursor: pointer;
+  font-size: 16px;
+  background: linear-gradient(
+    90deg,
+    #d90429,
+    #7b2cbf,
+    #1e3a8a
+  );
+  transition: opacity 0.3s ease;
+}
+
+.submit-btn:hover {
+  opacity: 0.9;
+}
+
+/* ======================
+   MOBILE RESPONSIVE
+====================== */
+@media (max-width: 768px) {
+  .popup-container {
+    padding: 25px 20px;
+    border-radius: 15px;
+    width: 95%; /* स्क्रीन के किनारों से थोड़ा गैप रहेगा */
+  }
+
+  .contact-form {
+    grid-template-columns: 1fr; /* मोबाइल पर सब एक के नीचे एक आएगा */
+    gap: 15px;
+  }
+
+  .full-width,
+  .submit-btn {
+    grid-column: auto; /* ग्रिड स्पैन को रीसेट किया */
+  }
+}
+
+@media (max-width: 576px) {
+  .phone-wrapper {
+    flex-direction: row;
+  }
+
+  .country-code {
+    width: 100px;
+    font-size: 13px;
+    padding: 0 5px;
+  }
+}

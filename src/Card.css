@@ -107,10 +107,27 @@
   justify-content: center;
 }
 
+/* इमेज में फ्लोटिंग एनीमेशन जोड़ा गया है */
 .featured-image img {
   width: 100%;
   max-width: 600px;
   object-fit: contain;
+  animation: floatRocket 4s ease-in-out infinite; /* 4 सेकंड में लूप होगा, स्मूथ चलेगा */
+}
+
+/* ==========================================================================
+   ROCKET MOVING/FLOATING ANIMATION KEYFRAMES
+   ========================================================================== */
+@keyframes floatRocket {
+  0% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-15px); /* रॉकेट 15px ऊपर जाएगा */
+  }
+  100% {
+    transform: translateY(0px); /* वापस अपनी जगह आ जाएगा */
+  }
 }
 
 /* Responsive */

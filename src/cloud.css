@@ -1,0 +1,318 @@
+/* ==========================================
+   1. GLOBAL PAGE CONFIG & RESET
+   ========================================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', 'Segoe UI', sans-serif;
+}
+
+body {
+    background-color: #f7f9fd;
+    color: #0b1443;
+}
+
+/* ==========================================
+   2. HERO SECTION DESIGN (image_35774b.png)
+   ========================================== */
+.cloud-hero {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 90px 30px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 40px;
+}
+
+.hero-content {
+    flex: 1.1;
+    max-width: 600px;
+}
+
+.badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background-color: #fff0f3;
+    color: #e91e63;
+    padding: 6px 16px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 25px;
+}
+
+.badge-dot {
+    font-size: 16px;
+    line-height: 1;
+}
+
+.hero-content h1 {
+    font-size: 52px;
+    font-weight: 800;
+    line-height: 1.15;
+    color: #011441;
+    margin-bottom: 25px;
+}
+
+.hero-content h1 span {
+    color: #b9003a;
+}
+
+.hero-content p {
+    color: #58617a;
+    font-size: 16px;
+    line-height: 1.7;
+    margin-bottom: 35px;
+}
+
+/* BUTTONS */
+.cta-group {
+    display: flex;
+    gap: 15px;
+}
+
+.btn-primary {
+    background-color: #020b26;
+    color: #ffffff;
+    border: none;
+    padding: 16px 28px;
+    font-size: 15px;
+    font-weight: 600;
+    border-radius: 12px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    transition: background-color 0.2s ease;
+}
+
+.btn-primary:hover {
+    background-color: #0b1947;
+}
+
+.btn-secondary {
+    background-color: #ffffff;
+    color: #444e66;
+    border: 1px solid #e2e8f0;
+    padding: 16px 28px;
+    font-size: 15px;
+    font-weight: 600;
+    border-radius: 12px;
+    cursor: pointer;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+    transition: background-color 0.2s;
+}
+
+.btn-secondary:hover {
+    background-color: #f8fafc;
+}
+
+/* RIGHT HAND IMAGE layout pattern */
+.hero-image {
+    flex: 0.9;
+    display: flex;
+    justify-content: center;
+}
+
+.hero-image img {
+    max-width: 100%;
+    height: auto;
+    object-fit: contain;
+}
+
+/* ==========================================
+   3. CORE CAPABILITIES (image_355d24.png)
+   ========================================== */
+.cloud-capabilities {
+    background-color: #edf2f9; /* Soft bluish tint bg container section */
+    padding: 100px 30px;
+}
+
+.section-title-wrapper {
+    text-align: center;
+    margin-bottom: 60px;
+}
+
+.section-title-wrapper h2 {
+    font-size: 34px;
+    font-weight: 800;
+    color: #011441;
+    margin-bottom: 12px;
+}
+
+.title-underline {
+    width: 45px;
+    height: 3px;
+    background-color: #b9003a;
+    margin: 0 auto;
+}
+
+.capabilities-grid {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+}
+
+.cap-box {
+    background-color: #ffffff;
+    padding: 35px 25px;
+    border-radius: 24px;
+    box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.02);
+    border: 1px solid transparent;
+}
+
+.icon-container {
+    width: 44px;
+    height: 44px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 25px;
+}
+
+.cap-box h3 {
+    font-size: 19px;
+    font-weight: 700;
+    color: #011441;
+    margin-bottom: 15px;
+}
+
+.cap-box p {
+    font-size: 14.5px;
+    color: #58617a;
+    line-height: 1.6;
+}
+
+/* Color codes directly adapted to replicate icons/containers from image_355d24.png */
+.card-pink .icon-container { background-color: #fdf2f4; color: #d946ef; }
+.card-light-pink .icon-container { background-color: #fdf2f8; color: #ec4899; }
+.card-crimson .icon-container { background-color: #991b1b; color: #ffffff; } /* solid fill dark block */
+.card-soft-rose .icon-container { background-color: #fff1f2; color: #f43f5e; }
+
+/* ==========================================
+   4. TECH STACK BANNER (image_355cc4.png)
+   ========================================== */
+.tech-stack-banner {
+    background-color: #ffffff;
+    padding: 60px 30px 80px 30px;
+    text-align: center;
+}
+
+.tech-subtitle {
+    font-size: 13px;
+    font-weight: 700;
+    color: #94a3b8;
+    letter-spacing: 1.5px;
+    margin-bottom: 40px;
+}
+
+.logo-row {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 30px;
+}
+
+.logo-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 18px;
+    font-weight: 700;
+    color: #55607a;
+}
+
+.logo-item .material-icons {
+    font-size: 20px;
+    color: #707e94;
+}
+
+/* ==========================================
+   5. POPUP SYSTEM MODAL OVERLAY
+   ========================================== */
+.popup-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.45);
+    backdrop-filter: blur(4px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+    padding: 20px;
+}
+
+.popup-container {
+    background: #ffffff;
+    width: 100%;
+    max-width: 460px;
+    border-radius: 20px;
+    padding: 40px 30px;
+    position: relative;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+}
+
+.close-popup {
+    position: absolute;
+    top: 15px;
+    right: 20px;
+    background: none;
+    border: none;
+    font-size: 30px;
+    color: #94a3b8;
+    cursor: pointer;
+}
+
+.close-popup:hover {
+    color: #1e293b;
+}
+
+/* ==========================================
+   6. RESPONSIVE BREAKPOINTS
+   ========================================== */
+@media (max-width: 1024px) {
+    .cloud-hero {
+        flex-direction: column;
+        text-align: center;
+        padding: 60px 20px;
+    }
+    .hero-content {
+        max-width: 100%;
+    }
+    .cta-group {
+        justify-content: center;
+    }
+    .capabilities-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 20px;
+    }
+    .logo-row {
+        justify-content: center;
+        gap: 40px;
+    }
+}
+
+@media (max-width: 640px) {
+    .hero-content h1 {
+        font-size: 36px;
+    }
+    .capabilities-grid {
+        grid-template-columns: 1fr;
+    }
+    .cta-group {
+        flex-direction: column;
+    }
+    .btn-primary, .btn-secondary {
+        width: 100%;
+        justify-content: center;
+    }
+}

@@ -1,13 +1,13 @@
-import React from "react";
+import React, { useState } from "react";
 import "./Contact.css";
-
+import ContactPopup from "./ContactForm";
 import Footer from "./Footer";
 
 import contactImage from "./assets/contact.png";
-import newYorkImage from "./assets/newyork.png";
-import bengaluruImage from "./assets/benglure.png";
+import udaipurImage from "./assets/udaipur.png";
 
 const Contact = () => {
+    const [showPopup, setShowPopup] = useState(false);
   return (
     <>
       <div className="contact-page">
@@ -33,12 +33,15 @@ const Contact = () => {
               secure your digital assets, and lead with AI-driven innovation.
             </p>
 
-            <button className="contact-btn">
-              Start Inquiry
-              <span className="material-symbols-outlined">
-                arrow_forward
-              </span>
-            </button>
+            <button
+  className="contact-btn"
+  onClick={() => setShowPopup(true)}
+>
+  Start Inquiry
+  <span className="material-symbols-outlined">
+    arrow_forward
+  </span>
+</button>
 
           </div>
 
@@ -58,69 +61,65 @@ const Contact = () => {
 <section className="contact-cards-section">
 
   <div className="contact-cards">
+<div className="info-card">
 
-    <div className="info-card">
+  <div className="icon-box">
+    <span className="material-symbols-outlined">
+      mail
+    </span>
+  </div>
 
-      <div className="icon-box">
-        <span className="material-symbols-outlined">
-          mail
-        </span>
-      </div>
+  <h3>Email Us</h3>
 
-      <h3>Email Us</h3>
+  <p>
+    Reach our team for business inquiries and support.
+  </p>
 
-      <p>
-        Our specialized team responds within
-        4 business hours.
-      </p>
+  <span>
+    info@stwinsparx.com
+  </span>
 
-      <span>
-        [solutions@stwinsparx.com](mailto:solutions@stwinsparx.com)
-      </span>
+</div>
 
-    </div>
+<div className="info-card">
 
-    <div className="info-card">
+  <div className="icon-box">
+    <span className="material-symbols-outlined">
+      call
+    </span>
+  </div>
 
-      <div className="icon-box">
-        <span className="material-symbols-outlined">
-          call
-        </span>
-      </div>
+  <h3>Call Us</h3>
 
-      <h3>Call Us</h3>
+  <p>
+    Direct access to our consultants and support team.
+  </p>
 
-      <p>
-        Direct access to our consultants
-        for urgent inquiries.
-      </p>
+  <span>
+    +91 7738384009
+  </span>
 
-      <span>
-        +1 (800) SPARX-OFFICE
-      </span>
+</div>
 
-    </div>
+<div className="info-card">
 
-    <div className="info-card">
+  <div className="icon-box">
+    <span className="material-symbols-outlined">
+      location_on
+    </span>
+  </div>
 
-      <div className="icon-box">
-        <span className="material-symbols-outlined">
-          location_on
-        </span>
-      </div>
+  <h3>Visit Us</h3>
 
-      <h3>Visit Us</h3>
+  <p>
+    Visit our office for project discussions and meetings.
+  </p>
 
-      <p>
-        Visit our innovation hubs
-        for a face-to-face workshop.
-      </p>
+  <span>
+    Udaipur, Rajasthan, India
+  </span>
 
-      <span>
-        Global HQ: New York & Bengaluru
-      </span>
-
-    </div>
+</div>
 
   </div>
 
@@ -212,6 +211,7 @@ const Contact = () => {
                   type="text"
                   placeholder="Company Name"
                 />
+                
 
                 <select>
                   <option>Select a Service</option>
@@ -228,7 +228,13 @@ const Contact = () => {
                 rows="6"
                 placeholder="Project Details"
               ></textarea>
-
+<div className="full-width">
+  <input
+    type="text"
+    placeholder="Blog Topic / Subject"
+    className="blog-input"
+  />
+</div>
               <button
                 type="submit"
                 className="proposal-btn"
@@ -241,74 +247,49 @@ const Contact = () => {
           </div>
 
         </section>
-
         {/* GLOBAL ECOSYSTEM */}
 
-        <section className="global-section">
+<section className="global-section">
 
-          <h2>
-            Our Global Ecosystem
-          </h2>
+  <h2>
+    Our Global Ecosystem
+  </h2>
 
-          <p>
-            Strategically located in the world's leading
-            technology hubs to serve you better.
-          </p>
+  <p>
+    Strategically located in the world's leading
+    technology hubs to serve you better.
+  </p>
 
-          <div className="global-grid">
+  <div className="global-grid">
 
-            <div className="city-card">
+    <div className="city-card">
 
-              <img
-                src={newYorkImage}
-                alt="New York"
-              />
+      <img
+        src={udaipurImage}
+        alt="Udaipur"
+      />
 
-              <div className="overlay">
+      <div className="overlay">
 
-                <h3>New York</h3>
+        <h3>Udaipur</h3>
 
-                <p>
-                  Innovation & Financial Hub
-                </p>
+        <p>
+          Heritage & Business Destination
+        </p>
 
-                <span>
-                  Wall Street District, NY 10005
-                </span>
-
-              </div>
-
-            </div>
-
-            <div className="city-card">
-
-              <img
-                src={bengaluruImage}
-                alt="Bengaluru"
-              />
-
-              <div className="overlay">
-
-                <h3>Bengaluru</h3>
-
-                <p>
-                  Global Technology Center
-                </p>
-
-                <span>
-                  Outer Ring Road, Bengaluru 560103
-                </span>
-
-              </div>
-
-            </div>
-
-          </div>
-
-        </section>
+        <span>
+          Udaipur, Rajasthan, India
+        </span>
 
       </div>
 
+    </div>
+
+  </div>
+
+</section>
+
+</div>
   {/* FAQ SECTION */}
 
 <section className="faq-section">
@@ -358,7 +339,10 @@ const Contact = () => {
   </details>
 
 </section>
-
+<ContactPopup
+  isOpen={showPopup}
+  onClose={() => setShowPopup(false)}
+/>
       <Footer />
     </>
   );

@@ -1,0 +1,551 @@
+/* ==========================================
+   1. GLOBAL STYLES & RESET
+   ========================================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', 'Segoe UI', system-ui, sans-serif;
+}
+
+body {
+    background-color: #f7f8fc;
+    color: #0b1443;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+}
+
+.seo-page {
+    overflow-x: hidden;
+}
+
+/* ==========================================
+   2. HERO SECTION (image_372e62.png)
+   ========================================== */
+.seo-hero {
+    max-width: 1200px;
+    margin: auto;
+    padding: 90px 30px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 60px;
+    background: radial-gradient(circle at 90% 20%, rgba(233, 30, 99, 0.04), transparent 45%);
+}
+
+.hero-content {
+    flex: 1.1;
+    max-width: 620px;
+}
+
+.badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 16px;
+    border: 1px solid #ff5a7d;
+    border-radius: 30px;
+    font-size: 12px;
+    font-weight: 700;
+    color: #ff5a7d;
+    margin-bottom: 25px;
+    background: #ffffff;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+}
+
+.hero-content h1 {
+    font-size: 54px;
+    line-height: 1.15;
+    font-weight: 800;
+    margin-bottom: 25px;
+    color: #0b1443;
+    letter-spacing: -0.5px;
+}
+
+.hero-content h1 span {
+    color: #e91e63;
+}
+
+.hero-content p {
+    color: #5d647b;
+    font-size: 17px;
+    line-height: 1.75;
+    max-width: 600px;
+    margin-bottom: 35px;
+}
+
+.cta-group {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+/* BUTTONS */
+.btn-primary {
+    background: #001a72;
+    color: white;
+    border: none;
+    padding: 16px 32px;
+    border-radius: 10px;
+    font-weight: 600;
+    font-size: 15px;
+    cursor: pointer;
+    box-shadow: 0 4px 14px rgba(0, 26, 114, 0.25);
+    transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px);
+    background: #00239c;
+}
+
+.btn-secondary {
+    background: white;
+    color: #334155;
+    border: 1px solid #d8d8e5;
+    padding: 16px 32px;
+    border-radius: 10px;
+    font-weight: 600;
+    font-size: 15px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.btn-secondary:hover {
+    background-color: #f8fafc;
+    border-color: #b9b9d2;
+}
+
+/* HERO IMAGE CONTAINER */
+.hero-image {
+    flex: 0.9;
+    display: flex;
+    justify-content: center;
+}
+
+.hero-image img {
+    width: 100%;
+    max-width: 520px;
+    background: white;
+    border-radius: 20px;
+    padding: 15px;
+    box-shadow: 0 20px 45px rgba(0, 0, 0, 0.06);
+}
+
+/* ==========================================
+   3. CORE CAPABILITIES (image_372b5e.png)
+   ========================================== */
+.seo-capabilities {
+    padding: 100px 30px;
+    text-align: center;
+    background: white;
+}
+
+.seo-capabilities h2 {
+    font-size: 38px;
+    font-weight: 800;
+    margin-bottom: 15px;
+    color: #0b1443;
+    letter-spacing: -0.5px;
+}
+
+.sub-text {
+    color: #6b7280;
+    max-width: 640px;
+    margin: 0 auto 60px auto;
+    font-size: 16px;
+}
+
+.grid {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 24px;
+}
+
+.cap-card {
+    background: white;
+    padding: 40px 28px;
+    border-radius: 20px;
+    text-align: left;
+    border: 1px solid #ececf3;
+    box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.01);
+    transition: transform 0.3s ease, border-color 0.3s ease;
+}
+
+.cap-card:hover {
+    transform: translateY(-5px);
+}
+
+/* Image 372b5e background structure: Step 3 has custom pinkish-red highlight border */
+.cap-card.featured-card {
+    border: 1.5px solid #fbcfe8;
+}
+
+.cap-card .material-icons {
+    width: 50px;
+    height: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #fff0f4;
+    color: #ff4d7a;
+    border-radius: 12px;
+    margin-bottom: 24px;
+    font-size: 24px;
+}
+
+.cap-card h3 {
+    margin-bottom: 12px;
+    font-size: 20px;
+    font-weight: 700;
+    color: #0b1443;
+}
+
+.cap-card p {
+    color: #64748b;
+    font-size: 15px;
+    line-height: 1.6;
+}
+
+/* ==========================================
+   4. SPARX SEO FRAMEWORK (image_36d869.png)
+   ========================================== */
+.seo-framework {
+    padding: 100px 30px;
+    background: #f8f9fd;
+}
+
+.framework-container {
+    max-width: 1200px;
+    margin: auto;
+}
+
+.seo-framework h2 {
+    font-size: 38px;
+    font-weight: 800;
+    margin-bottom: 12px;
+    color: #0b1443;
+    letter-spacing: -0.5px;
+}
+
+.framework-subtitle {
+    color: #64748b;
+    max-width: 550px;
+    margin-bottom: 70px;
+    font-size: 16px;
+}
+
+.stepper {
+    display: flex;
+    justify-content: space-between;
+    position: relative;
+    margin-top: 40px;
+}
+
+/* Timeline center connecting horizontal line */
+.stepper::before {
+    content: "";
+    position: absolute;
+    top: 35px;
+    left: 4%;
+    width: 92%;
+    height: 2px;
+    background: #e2e8f0;
+    z-index: 1;
+}
+
+.step {
+    flex: 1;
+    position: relative;
+    text-align: center;
+    z-index: 2;
+    padding: 0 16px;
+}
+
+.circle {
+    width: 70px;
+    height: 70px;
+    border-radius: 50%;
+    border: 2px solid #d5d8e5;
+    background: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 24px auto;
+    font-weight: 700;
+    font-size: 20px;
+    color: #0f172a;
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.02);
+}
+
+/* Custom framework colors matching image_36d869: steps 1 & 3 are pinkish-maroon */
+.step:nth-child(1) .circle,
+.step:nth-child(3) .circle {
+    border-color: #ff4d7a;
+    color: #ff4d7a;
+    box-shadow: 0 6px 15px rgba(255, 77, 122, 0.1);
+}
+
+.step h4 {
+    font-size: 18px;
+    font-weight: 700;
+    color: #0b1443;
+    margin-bottom: 8px;
+}
+
+.step p {
+    color: #64748b;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+/* ==========================================
+   5. MEASURABLE IMPACT (image_36d82b.png)
+   ========================================== */
+.seo-impact {
+    background: #030a21;
+    padding: 90px 8%;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 60px;
+}
+
+.impact-content {
+    flex: 0.8;
+    max-width: 400px;
+}
+
+.impact-content h2 {
+    font-size: 38px;
+    font-weight: 800;
+    margin-bottom: 20px;
+    letter-spacing: -0.5px;
+}
+
+.impact-content p {
+    color: #94a3b8;
+    font-size: 16px;
+    line-height: 1.6;
+}
+
+.stats {
+    flex: 1.2;
+    display: flex;
+    gap: 24px;
+}
+
+.stats-card {
+    flex: 1;
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    padding: 35px 24px;
+    border-radius: 18px;
+}
+
+.stats-card h3 {
+    font-size: 42px;
+    font-weight: 800;
+    color: #60a5fa; /* Blue stat accent */
+    margin-bottom: 10px;
+    letter-spacing: -1px;
+}
+
+/* Stat color variants from design template code block text color */
+.stats-card:nth-child(2) h3 {
+    color: #ff7b9f; /* Rose / Peach stat accent */
+}
+
+.stats-card:nth-child(3) h3 {
+    color: #818cf8; /* Light Indigo stat accent */
+}
+
+.stats-card p {
+    color: #94a3b8;
+    font-size: 15px;
+    line-height: 1.4;
+}
+
+/* ==========================================
+   6. CTA SECTION (image_36d7b3.png)
+   ========================================== */
+.final-cta {
+    max-width: 1050px;
+    margin: 100px auto;
+    text-align: center;
+    padding: 75px 40px;
+    background: radial-gradient(circle at 90% 10%, rgba(233, 30, 99, 0.03), transparent 50%),
+                linear-gradient(135deg, #f1f5f9 0%, #e2e8f0 100%);
+    border-radius: 28px;
+    border: 1px solid #e2e8f0;
+}
+
+.final-cta h2 {
+    font-size: 42px;
+    font-weight: 800;
+    color: #0b1443;
+    margin-bottom: 20px;
+    letter-spacing: -0.5px;
+}
+
+.final-cta p {
+    color: #5d647b;
+    font-size: 17px;
+    max-width: 650px;
+    margin: 0 auto 35px auto;
+}
+
+.cta-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.btn-accent {
+    background: #b9003a;
+    color: white;
+    border: none;
+    padding: 16px 32px;
+    border-radius: 10px;
+    font-weight: 600;
+    font-size: 15px;
+    cursor: pointer;
+    box-shadow: 0 4px 14px rgba(185, 0, 58, 0.25);
+    transition: background-color 0.2s ease;
+}
+
+.btn-accent:hover {
+    background: #96002f;
+}
+
+.final-cta small {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    font-size: 14px;
+    color: #64748b;
+    font-weight: 500;
+}
+
+/* ==========================================
+   7. POPUP & BLUR OVERLAY (MODAL)
+   ========================================== */
+.popup-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.4);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 999;
+    backdrop-filter: blur(5px);
+    padding: 20px;
+}
+
+.popup-container {
+    width: 100%;
+    max-width: 480px;
+    background: white;
+    border-radius: 24px;
+    padding: 40px 30px;
+    position: relative;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+}
+
+.close-popup {
+    position: absolute;
+    top: 20px;
+    right: 25px;
+    border: none;
+    background: none;
+    font-size: 32px;
+    line-height: 1;
+    color: #64748b;
+    cursor: pointer;
+    transition: color 0.2s;
+}
+
+.close-popup:hover {
+    color: #0f172a;
+}
+
+/* ==========================================
+   8. RESPONSIVE DESIGN (MEDIA QUERIES)
+   ========================================== */
+@media (max-width: 1200px) {
+    .grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 20px;
+    }
+}
+
+@media (max-width: 1024px) {
+    .seo-hero {
+        flex-direction: column;
+        text-align: center;
+        padding-top: 60px;
+    }
+    .hero-content {
+        max-width: 100%;
+    }
+    .hero-content p {
+        margin-left: auto;
+        margin-right: auto;
+    }
+    .cta-group {
+        justify-content: center;
+    }
+    .stepper {
+        flex-direction: column;
+        gap: 40px;
+    }
+    .stepper::before {
+        display: none;
+    }
+    .seo-impact {
+        flex-direction: column;
+        text-align: center;
+        gap: 40px;
+    }
+    .impact-content {
+        max-width: 100%;
+    }
+    .stats {
+        width: 100%;
+    }
+}
+
+@media (max-width: 768px) {
+    .hero-content h1 {
+        font-size: 38px;
+    }
+    .seo-capabilities h2,
+    .seo-framework h2,
+    .impact-content h2,
+    .final-cta h2 {
+        font-size: 32px;
+    }
+    .grid {
+        grid-template-columns: 1fr;
+    }
+    .stats {
+        flex-direction: column;
+    }
+    .cta-buttons {
+        flex-direction: column;
+        gap: 12px;
+    }
+    .btn-primary, .btn-secondary, .btn-accent {
+        width: 100%;
+        justify-content: center;
+    }
+}

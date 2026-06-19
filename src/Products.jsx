@@ -1,166 +1,217 @@
-import React from "react";
+import React, { useState } from "react";
 import "./Products.css";
-
 import Footer from "./Footer";
+import ContactPopup from "./ContactForm";
 
-import school from "./assets/school.jpeg";
-import hospital from "./assets/hospital.jpeg";
-import travel from "./assets/travel.jpeg";
-import ecommerce from "./assets/ecomerce.jpeg";
-import delivery from "./assets/delivery.jpeg";
+import rocketImg from "./assets/rocket-img.png";
 
-const Products = () => {
+import schoolImg from "./assets/school-erp.png";
+import hospitalImg from "./assets/hospital-hms.png";
+import hrImg from "./assets/hr-hrms.png";
+import posImg from "./assets/pos-billing.png";
+import ecommerceImg from "./assets/ecommerce.png";
+import travelImg from "./assets/travel-booking.png";
+
+const Product = () => {
+  const [showPopup, setShowPopup] = useState(false);
+
+  const products = [
+    {
+      title: "School Management ERP",
+      desc: "Comprehensive digitization for educational institutions from admissions to grading systems.",
+      img: schoolImg,
+    },
+    {
+      title: "Hospital Management (HMS)",
+      desc: "Smart healthcare management featuring patient records, pharmacy integration and telemedicine.",
+      img: hospitalImg,
+    },
+    {
+      title: "HR Management (HRMS)",
+      desc: "Automate payroll, recruitment and employee performance management.",
+      img: hrImg,
+    },
+    {
+      title: "POS Billing Software",
+      desc: "High-speed retail billing with inventory management and multi-store support.",
+      img: posImg,
+    },
+    {
+      title: "E-Commerce Platform",
+      desc: "Modern online storefronts with payment gateways and mobile-first design.",
+      img: ecommerceImg,
+    },
+    {
+      title: "Travel Booking Platform",
+      desc: "Complete booking solution for flights, hotels, buses and holiday packages.",
+      img: travelImg,
+    },
+  ];
+
+  const scrollToProducts = () => {
+    document
+      .querySelector(".ecosystem")
+      .scrollIntoView({ behavior: "smooth" });
+  };
+
   return (
     <>
-      <section className="products-section">
+      <div className="product-page">
+        {/* ================= HERO ================= */}
 
-        <div className="heading">
-          <h5>OUR PRODUCTS</h5>
-          <h2>Smart Software Solutions For Every Industry</h2>
-        </div>
+        <section className="hero-section">
+          <div className="hero-left">
+            <span className="hero-badge">Enterprise Solutions</span>
 
-        {/* Product Cards */}
-        <div className="products-grid">
+            <h1>
+              Industry-Leading
+              <br />
+              <span>Software Solutions</span>
+            </h1>
 
-          <div className="product-card">
-            <img src={school} alt="School Management" />
-            <h3>School Management</h3>
             <p>
-              Complete ERP solution for schools with attendance,
-              exams, fees, transport and parent portal.
+              Empower your organization with ready-to-deploy, high-performance
+              enterprise software designed for scale, security and seamless
+              efficiency.
             </p>
-            <button>Learn More</button>
+
+            <div className="hero-buttons">
+              <button
+                className="primary-btn"
+                onClick={scrollToProducts}
+              >
+                Explore Catalog
+              </button>
+
+              <button className="secondary-btn">
+                Watch Showcase
+              </button>
+            </div>
           </div>
 
-          <div className="product-card">
-            <img src={hospital} alt="Hospital Management" />
-            <h3>Hospital Management</h3>
-            <p>
-              Manage patients, doctors, billing, appointments,
-              pharmacy and reports from one platform.
-            </p>
-            <button>Learn More</button>
+          <div className="hero-right">
+            <img src={rocketImg} alt="Rocket" />
           </div>
+        </section>
 
-          <div className="product-card">
-            <img src={travel} alt="Travel Booking" />
-            <h3>Travel Booking</h3>
-            <p>
-              Advanced travel booking platform with hotels,
-              packages, payments and AI recommendations.
-            </p>
-            <button>Learn More</button>
+        {/* ================= PRODUCTS ================= */}
+
+        <section className="ecosystem">
+
+          <span className="section-title">
+            OUR SOFTWARE ECOSYSTEM
+          </span>
+
+          <h2>Our Software Ecosystem</h2>
+
+          <p className="section-description">
+            Powerful cloud-based enterprise solutions for every industry.
+          </p>
+
+          <div className="products-grid">
+            {products.map((item, index) => (
+              <div className="product-card" key={index}>
+                <div className="product-icon">
+                  <img src={item.img} alt={item.title} />
+                </div>
+
+                <h3>{item.title}</h3>
+
+                <p>{item.desc}</p>
+
+                <button className="card-btn">
+                  Request Demo
+                </button>
+              </div>
+            ))}
           </div>
+        </section>
 
-          <div className="product-card">
-            <img src={ecommerce} alt="E-Commerce Platform" />
-            <h3>E-Commerce Platform</h3>
-            <p>
-              Powerful online store with inventory,
-              payments, analytics and customer management.
-            </p>
-            <button>Learn More</button>
-          </div>
+        {/* ================= CTA ================= */}
+        <section className="cta-section">
+  <div className="cta-box">
+    <h2>Ready to Transform Your Business?</h2>
 
-          {/* ✅ NEW DELIVERY CARD */}
-          <div className="product-card">
-            <img src={delivery} alt="Delivery Management" />
-            <h3>Delivery Management</h3>
-            <p>
-              Smart delivery system with real-time tracking,
-              route optimization and order management.
-            </p>
-            <button>Learn More</button>
-          </div>
+    <p>
+      Join hundreds of businesses using our software solutions to grow
+      faster and smarter.
+    </p>
 
-        </div>
+    <div className="cta-buttons">
+      <button
+        className="consult-btn"
+        onClick={() => setShowPopup(true)}
+      >
+        Book a Consultation
+      </button>
 
-        {/* Why Choose */}
-        <div className="why-section">
+      <button className="download-btn">
+        Download Brochure
+      </button>
+    </div>
+  </div>
+</section>
+        {/* ================= POPUP ================= */}
 
-          <h2>Why Choose Our Products</h2>
-          <p className="sub">Proven Solutions, Real Results</p>
+        <ContactPopup
+          isOpen={showPopup}
+          onClose={() => setShowPopup(false)}
+        />
 
-          <div className="why-grid">
+        {/* ================= FOOTER ================= */}
+  {/* FAQ SECTION */}
 
-            <div className="why-card">
-              <h3>⚡ Quick Deployment</h3>
-              <p>
-                Get your software running in 4-8 weeks with
-                migration, customization and training.
-              </p>
-            </div>
+<section className="faq-section">
 
-            <div className="why-card">
-              <h3>🛡 Battle-Tested</h3>
-              <p>
-                Trusted by 20+ institutions with 99.9% uptime
-                and thousands of active users.
-              </p>
-            </div>
+  <h2>Frequently Asked Questions</h2>
 
-            <div className="why-card">
-              <h3>🎯 Fully Customizable</h3>
-              <p>
-                Custom modules, reports and integrations
-                designed specifically for your business.
-              </p>
-            </div>
+  <details className="faq-item">
+    <summary>
+      How do you handle project security and NDAs?
+    </summary>
 
-            <div className="why-card">
-              <h3>🤝 Ongoing Support</h3>
-              <p>
-                1 year free support with updates, bug fixes
-                and dedicated technical assistance.
-              </p>
-            </div>
+    <p>
+      We prioritize intellectual property protection.
+      Every engagement begins with a comprehensive
+      Non-Disclosure Agreement (NDA). All code is stored
+      in encrypted repositories and we follow strict
+      ISO/IEC 27001 security standards.
+    </p>
+  </details>
 
-          </div>
-        </div>
+  <details className="faq-item">
+    <summary>
+      What tech stacks does STWIN SPARX specialize in?
+    </summary>
 
-        {/* Stats */}
-        <div className="stats-section">
+    <p>
+      Our core expertise includes modern frameworks
+      like React/Next.js for web, Flutter/Kotlin for
+      mobile, and Python/PyTorch for AI. For cloud,
+      we are certified partners with AWS, Azure,
+      and Google Cloud.
+    </p>
+  </details>
 
-          <h2>Customer Success</h2>
-          <p className="sub">Real Impact on Real Businesses</p>
+  <details className="faq-item">
+    <summary>
+      What are typical project delivery timelines?
+    </summary>
 
-          <div className="stats-grid">
+    <p>
+      Timelines vary based on complexity.
+      A typical MVP discovery phase takes
+      2-4 weeks, with full product engineering
+      cycles ranging from 3 to 6 months
+      following an agile delivery model.
+    </p>
+  </details>
 
-            <div className="stat-card">
-              <h1>70%</h1>
-              <h4>Time Saved</h4>
-              <p>
-                Administrative work reduced by 70%
-                after implementing our ERP solutions.
-              </p>
-            </div>
-
-            <div className="stat-card">
-              <h1>₹15L</h1>
-              <h4>Annual Savings</h4>
-              <p>
-                Cost savings in manual processes and
-                paperwork annually.
-              </p>
-            </div>
-
-            <div className="stat-card">
-              <h1>95%</h1>
-              <h4>User Adoption</h4>
-              <p>
-                Parents, staff and customers actively
-                using the system daily.
-              </p>
-            </div>
-
-          </div>
-        </div>
-
-      </section>
-
-      <Footer />
+</section>
+        <Footer />
+      </div>
     </>
   );
 };
 
-export default Products;
+export default Product;

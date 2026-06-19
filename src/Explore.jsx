@@ -1,36 +1,52 @@
-import React from "react";
+import React, { useState } from "react";
 import "./Explore.css";
+import ContactPopup from "./ContactForm";
 
 const Explore = () => {
+  const [showPopup, setShowPopup] = useState(false);
+
   return (
-    <section className="explore-section">
+    <>
+      <section className="explore-section">
 
-      <div className="explore-card">
+        <div className="explore-card">
 
-        <h2>
-          Let's Build Something Amazing Together
-        </h2>
+          <h2>
+            Let's Build Something Amazing Together
+          </h2>
 
-        <p>
-          Ready to elevate your business? Get a detailed consultation
-          and a customized roadmap for your next digital project today.
-        </p>
+          <p>
+            Ready to elevate your business? Get a detailed consultation
+            and a customized roadmap for your next digital project today.
+          </p>
 
-        <div className="explore-buttons">
+          <div className="explore-buttons">
 
-          <button className="consult-btn">
-            Get Free Consultation
-          </button>
+            <button
+              className="consult-btn"
+              onClick={() => setShowPopup(true)}
+            >
+              Get Free Consultation
+            </button>
 
-          <button className="portfolio-btn">
-            Explore Portfolio
-          </button>
+            <button 
+              className="portfolio-btn"
+              onClick={() => window.location.href = "/portfolio"}
+            >
+              Explore Portfolio
+            </button>
+
+          </div>
 
         </div>
 
-      </div>
+      </section>
 
-    </section>
+      <ContactPopup
+        isOpen={showPopup}
+        onClose={() => setShowPopup(false)}
+      />
+    </>
   );
 };
 

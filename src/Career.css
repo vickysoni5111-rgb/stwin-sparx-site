@@ -1,0 +1,681 @@
+/* ==========================================================================
+   1. Global Resets & Typography
+   ========================================================================== */
+.career-page {
+  background-color: #f8fafc;
+  color: #0f172a;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  overflow-x: hidden;
+}
+
+/* ==========================================================================
+   2. Keyframe Animations (For Images & Floating Effects)
+   ========================================================================== */
+@keyframes floatAnimation {
+  0% { transform: translateY(0px) scale(1); }
+  50% { transform: translateY(-10px) scale(1.01); }
+  100% { transform: translateY(0px) scale(1); }
+}
+
+@keyframes pulseBorder {
+  0% { box-shadow: 0 0 0 0 rgba(219, 0, 50, 0.2); }
+  70% { box-shadow: 0 0 0 12px rgba(219, 0, 50, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(219, 0, 50, 0); }
+}
+
+/* ==========================================================================
+   3. Hero Section
+   ========================================================================== */
+.career-hero {
+  background: linear-gradient(135deg, #ffffff 0%, #f1f5f9 100%);
+  padding: 100px 5% 80px 5%;
+}
+
+.hero-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 50px;
+  align-items: center;
+}
+
+.hiring-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: #fff3f5;
+  color: #db0032;
+  font-weight: 700;
+  font-size: 0.8rem;
+  padding: 8px 18px;
+  border-radius: 50px;
+  margin-bottom: 24px;
+  border: 1px solid rgba(219, 0, 50, 0.1);
+}
+
+.career-hero h1 {
+  font-size: 3.4rem;
+  line-height: 1.2;
+  font-weight: 800;
+  color: #0f172a;
+  margin-bottom: 20px;
+}
+
+.brand-highlight {
+  color: #db0032;
+}
+
+.career-hero p {
+  font-size: 1.15rem;
+  line-height: 1.6;
+  color: #475569;
+  max-width: 540px;
+  margin-bottom: 35px;
+}
+
+.hero-actions {
+  display: flex;
+  gap: 16px;
+}
+
+.explore-btn {
+  background: #090d16;
+  color: white;
+  border: none;
+  padding: 16px 32px;
+  border-radius: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.explore-btn:hover {
+  background: #db0032;
+  transform: translateY(-3px);
+}
+
+.culture-btn {
+  background: white;
+  color: #0f172a;
+  border: 1px solid #cbd5e1;
+  padding: 16px 32px;
+  border-radius: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.culture-btn:hover {
+  background: #f8fafc;
+  border-color: #94a3b8;
+}
+
+/* Animated Hero Image */
+.hero-image-side {
+  display: flex;
+  justify-content: center;
+}
+
+.main-illustration-wrapper {
+  max-width: 100%;
+  border-radius: 24px;
+  overflow: hidden;
+}
+
+.animated-hero-img {
+  width: 100%;
+  height: auto;
+  border-radius: 24px;
+  animation: floatAnimation 4s ease-in-out infinite;
+}
+
+/* ==========================================================================
+   4. Tech Ecosystem Section (Grid Images)
+   ========================================================================== */
+.ecosystem-section {
+  padding: 100px 5%;
+  background: #ffffff;
+}
+
+.ecosystem-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1.1fr;
+  gap: 60px;
+  align-items: center;
+}
+
+.ecosystem-info h2 {
+  font-size: 2.4rem;
+  font-weight: 700;
+  margin-bottom: 24px;
+}
+
+.ecosystem-info p {
+  color: #475569;
+  line-height: 1.7;
+  font-size: 1rem;
+  margin-bottom: 20px;
+}
+
+/* Bento-Grid Style Animated Images */
+.ecosystem-gallery {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.gallery-left, .gallery-right {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.img-animate-container {
+  border-radius: 20px;
+  overflow: hidden;
+  position: relative;
+  background-color: #0f172a;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+  transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.4s ease;
+}
+
+.img-animate-container img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.6s ease;
+}
+
+/* Zoom Hover Animation */
+.img-animate-container:hover {
+  transform: translateY(-6px) scale(1.02);
+  box-shadow: 0 20px 40px rgba(0,0,0,0.12);
+}
+
+.img-animate-container:hover img {
+  transform: scale(1.06);
+}
+
+.large-box { height: 260px; }
+.code-box { height: 190px; }
+.glass-box { height: 180px; }
+.floor-box { height: 270px; }
+
+/* ==========================================================================
+   5. Guided By Excellence Section (Core Values)
+   ========================================================================== */
+   /* --- Values Section Styles --- */
+.values-section {
+  padding: 80px 10%;
+  background-color: #f9fafb;
+  
+
+}
+
+.values-header {
+  text-align: center;
+  margin-bottom: 50px;
+}
+
+.values-header h2 {
+  font-size: 2.5rem;
+  color: #111827;
+  margin-bottom: 10px;
+}
+
+.values-header p {
+  color: #6b7280;
+  font-size: 1.1rem;
+}
+
+/* Grid Layout */
+.values-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 30px;
+}
+
+/* Card Styling */
+.value-card {
+  background: white;
+  padding: 40px;
+  border-radius: 20px;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  text-align: left;
+
+}
+
+.value-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+}
+
+.value-card h3 {
+  font-size: 1.4rem;
+  margin: 20px 0;
+  color: #111827;
+}
+
+.value-card p {
+  color: #4b5563;
+  line-height: 1.6;
+}
+
+/* Icon Box Styling */
+.value-icon-box {
+  width: 60px;
+  height: 60px;
+  border-radius: 15px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 20px;
+}
+
+/* Background Colors for Icons */
+.icon-pink { background-color: #fce7f3; }
+.icon-blue { background-color: #dbeafe; }
+.icon-purple { background-color: #ede9fe; }
+
+/* Responsive */
+@media (max-width: 992px) {
+  .values-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 600px) {
+  .values-grid { grid-template-columns: 1fr; }
+  .values-section { padding: 50px 5%; }
+}
+
+/* ==========================================================================
+   6. Open Opportunities (Job Board)
+   ========================================================================== */
+   /* ==========================================================================
+   /* --- Open Opportunities Section Styles ---
+   ========================================================================== */
+.jobs-section {
+  padding: 100px 0;
+  background-color: #f1f5f9; 
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+.jobs-container-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  max-width: 1100px;
+  margin: 0 auto 40px auto;
+  padding: 0 40px;
+}
+
+.title-area h2 {
+  font-size: 2.2rem;
+  font-weight: 700;
+  color: #0c152b;
+  margin-bottom: 10px;
+}
+
+.title-area p {
+  color: #64748b;
+  font-size: 1.05rem;
+  margin: 0;
+}
+
+/* Tabs / Filter Buttons */
+.tabs-filter {
+  display: flex;
+  gap: 12px;
+}
+
+.tab-btn {
+  background: #ffffff;
+  color: #1e293b;
+  border: 1px solid #e2e8f0;
+  padding: 10px 20px;
+  border-radius: 12px;
+  font-weight: 600;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.tab-btn:hover {
+  background: #f8fafc;
+  border-color: #cbd5e1;
+}
+
+.tab-btn.active {
+  background: #ffffff;
+  border-color: #1e293b;
+}
+
+/* Jobs List Container */
+.jobs-list {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 40px;
+}
+
+/* Individual Job Row Card - Default State */
+.job-row-card {
+  background: #ffffff;
+  padding: 30px 40px;
+  border-radius: 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 4px 20px rgba(15, 23, 42, 0.03);
+  border: 1px solid rgba(226, 232, 240, 0.8);
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.job-row-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 30px rgba(15, 23, 42, 0.06);
+}
+
+/* 🎯 जिस कार्ड पर क्लिक होगा - उस पर ये पिंक/रेड बॉर्डर आएगी */
+.job-row-card.active-selected-card {
+  border: 1px solid #fecdd3; /* सॉफ्ट पिंक-रेड बॉर्डर */
+  box-shadow: 0 10px 25px rgba(163, 0, 34, 0.05);
+}
+
+/* Job Details Layout */
+.job-details-group {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.title-badge-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.title-badge-row h3 {
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: #0c152b;
+  margin: 0;
+  transition: color 0.2s ease;
+}
+
+/* एक्टिव होने पर टाइटल का कलर भी हल्का सा चेंज करना चाहें तो */
+.job-row-card.active-selected-card .title-badge-row h3 {
+  color: #a30022;
+}
+
+/* Badges for Remote / Hybrid */
+.loc-badge {
+  padding: 4px 10px;
+  border-radius: 8px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.badge-green {
+  background-color: #dcfce7;
+  color: #166534;
+}
+
+.badge-blue {
+  background-color: #dbeafe;
+  color: #1e40af;
+}
+
+/* Metadata Row (Salary, Team etc) */
+.job-meta-row {
+  display: flex;
+  gap: 24px;
+  color: #64748b;
+  font-size: 0.9rem;
+}
+
+.meta-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.text-bold {
+  font-weight: 600;
+  color: #334155;
+}
+
+/* Action Buttons (View Position) Base */
+.view-pos-btn {
+  padding: 14px 28px;
+  border-radius: 12px;
+  font-size: 0.95rem;
+  font-weight: 700;
+  border: none;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+/* नॉर्मल कार्ड्स का डार्क बटन */
+.btn-dark {
+  background-color: #0c152b;
+  color: #ffffff;
+}
+
+.btn-dark:hover {
+  background-color: #1e293b;
+  transform: translateY(-1px);
+}
+
+/* 🎯 सिर्फ एक्टिव/क्लिक किये हुए कार्ड का लाल बटन */
+.btn-red {
+  background-color: #a30022; /* स्क्रीनशॉट वाला खूबसूरत रेड टोन */
+  color: #ffffff;
+}
+
+.btn-red:hover {
+  background-color: #bd002b;
+  transform: translateY(-1px);
+}
+
+/* Pitch Text at Bottom with Upload Trigger */
+.cv-pitch {
+  text-align: center;
+  margin-top: 50px;
+  color: #475569;
+  font-size: 1rem;
+  font-weight: 500;
+}
+
+.cv-link {
+  color: #a30022;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  border-bottom: 2px solid transparent;
+  transition: border-color 0.2s ease;
+}
+
+.cv-link:hover {
+  border-bottom-color: #a30022;
+}
+
+/* ==========================================================================
+   Responsive Design
+   ========================================================================== */
+@media (max-width: 900px) {
+  .jobs-container-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 20px;
+  }
+  .job-row-card {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 24px;
+    padding: 30px;
+  }
+  .job-action-group, .view-pos-btn {
+    width: 100%;
+  }
+}
+/* ==========================================================================
+   6. TALENT COMMUNITY BANNER SECTION
+   ========================================================================== */
+
+.community-section {
+  width: 100%;
+  max-width: 1200px;
+  margin: 60px auto;
+  padding: 0 20px;
+  box-sizing: border-box;
+}
+
+.community-banner-box {
+  background: #0b1330; /* डार्क नेवी ब्लू बैकग्राउंड */
+  border-radius: 30px; /* परफेक्ट राउंडेड कॉर्नर्स */
+  padding: 50px 60px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 40px;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+}
+
+/* राइट साइड का वो हल्का सा ग्लॉसी / शाइन इफ़ेक्ट */
+.community-banner-box::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 35%;
+  height: 100%;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.03) 0%, rgba(255, 255, 255, 0.08) 100%);
+  pointer-events: none;
+}
+
+/* लेफ्ट साइड का टेक्स्ट कंटेंट */
+.community-content {
+  flex: 1;
+  max-width: 550px;
+}
+
+.community-content h2 {
+  color: #ffffff;
+  font-size: 2rem;
+  font-weight: 700;
+  margin-bottom: 12px;
+  font-family: inherit;
+}
+
+.community-content p {
+  color: #a0aec0; /* हल्का ग्रे-ब्लू टेक्स्ट */
+  font-size: 1rem;
+  line-height: 1.6;
+  margin: 0;
+}
+
+/* राइट साइड का इनपुट और बटन फॉर्म */
+.community-form {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-shrink: 0;
+}
+
+/* ईमेल इनपुट बॉक्स */
+.talent-input {
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 10px;
+  color: #ffffff;
+  padding: 14px 20px;
+  font-size: 0.95rem;
+  width: 280px;
+  outline: none;
+  transition: all 0.3s ease;
+}
+
+.talent-input::placeholder {
+  color: #718096;
+}
+
+.talent-input:focus {
+  border-color: rgba(255, 255, 255, 0.4);
+  background: rgba(255, 255, 255, 0.1);
+}
+
+/* Keep in touch बटन */
+.talent-submit-btn {
+  background: #a30022; /* स्क्रीनशॉट वाला डार्क रेड शेड */
+  color: #ffffff;
+  border: none;
+  border-radius: 10px;
+  padding: 14px 28px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.3s ease, transform 0.2s ease;
+}
+
+.talent-submit-btn:hover {
+  background: #bd002b;
+}
+
+.talent-submit-btn:active {
+  transform: scale(0.98);
+}
+
+/* ==========================================================================
+   RESPONSIVE DESIGN (MOBILE & TABLET)
+   ========================================================================== */
+
+@media (max-width: 968px) {
+  .community-banner-box {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 40px;
+    gap: 30px;
+  }
+  
+  .community-content {
+    max-width: 100%;
+  }
+
+  .community-form {
+    width: 100%;
+  }
+
+  .talent-input {
+    flex: 1;
+    width: auto;
+  }
+}
+
+@media (max-width: 480px) {
+  .community-form {
+    flex-direction: column;
+    align-items: stroke;
+    gap: 12px;
+  }
+  
+  .talent-submit-btn {
+    width: 100%;
+    text-align: center;
+  }
+}

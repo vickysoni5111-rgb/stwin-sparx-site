@@ -1,0 +1,382 @@
+/* ==========================================================================
+   1. Global Portfolio Styles & Spacing Fixes
+   ========================================================================== */
+.portfolio-page {
+  background-color: #f8fafc;
+  padding-bottom: 40px;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+/* Hero Section */
+.portfolio-hero {
+  text-align: center;
+  padding: 90px 20px 40px 20px;
+}
+
+.portfolio-badge {
+  background: #fff3f5;
+  color: #db0032;
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 6px 16px;
+  border-radius: 50px;
+  letter-spacing: 1px;
+}
+
+.portfolio-hero h2 {
+  font-size: 2.6rem;
+  color: #0f172a;
+  margin-top: 18px;
+  font-weight: 700;
+}
+
+.portfolio-hero p {
+  max-width: 650px;
+  margin: 15px auto 0 auto;
+  color: #64748b;
+  font-size: 1.05rem;
+  line-height: 1.6;
+}
+
+/* ==========================================================================
+   2. Projects Grid (With Ample Spacing)
+   ========================================================================== */
+.portfolio-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 40px; 
+  max-width: 1200px;
+  margin: 40px auto 100px auto; 
+  padding: 0 20px;
+}
+
+.portfolio-card {
+  background: #ffffff;
+  border-radius: 24px;
+  overflow: hidden;
+  box-shadow: 0 10px 35px rgba(0, 0, 0, 0.03);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  border: 1px solid #f1f5f9;
+}
+
+.portfolio-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 22px 45px rgba(0, 0, 0, 0.07);
+}
+
+.portfolio-image {
+  position: relative;
+  height: 240px;
+  overflow: hidden;
+  background: #090d16;
+}
+
+.portfolio-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease, opacity 0.3s ease;
+}
+
+.portfolio-card:hover .portfolio-image img {
+  transform: scale(1.05);
+  opacity: 0.75;
+}
+
+/* View Case Study Hover Pill Button */
+.case-btn {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) scale(0.9);
+  background: #db0032;
+  color: #ffffff;
+  border: none;
+  padding: 12px 26px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  border-radius: 50px;
+  cursor: pointer;
+  opacity: 0;
+  transition: all 0.3s ease;
+  white-space: nowrap;
+  box-shadow: 0 4px 15px rgba(219, 0, 50, 0.4);
+}
+
+.portfolio-card:hover .case-btn {
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(1);
+}
+
+.portfolio-content {
+  padding: 32px 24px;
+}
+
+.card-header-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 18px;
+}
+
+.project-title-block {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.project-icon-box {
+  width: 42px;
+  height: 42px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.title-cat-group {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.portfolio-content h3 {
+  font-size: 1.25rem;
+  color: #0f172a;
+  margin: 0;
+  font-weight: 600;
+}
+
+.project-category {
+  font-size: 0.68rem;
+  color: #be185d;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+
+.project-desc {
+  color: #475569;
+  font-size: 0.9rem;
+  line-height: 1.6;
+  margin: 0 0 28px 0;
+  height: 72px;
+  overflow: hidden;
+}
+
+.portfolio-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.tag-capsule {
+  background: #eff6ff;
+  color: #1e40af;
+  font-size: 0.75rem;
+  font-weight: 500;
+  padding: 6px 14px;
+  border-radius: 50px;
+}
+
+
+.process-section { 
+  padding: 100px 5%; 
+  text-align: center; 
+  background: #020617; 
+  color: #ffffff; 
+}
+
+.process-section h2 {
+  font-size: 2.4rem;
+  margin-bottom: 16px;
+  font-weight: 700;
+}
+
+.process-subtitle {
+  color: #94a3b8;
+  max-width: 600px;
+  margin: 0 auto 75px auto;
+  font-size: 1.05rem;
+  line-height: 1.5;
+}
+
+.timeline-container {
+  position: relative;
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+
+.timeline-line {
+  position: absolute;
+  top: 35px; 
+  left: 12%;
+  right: 12%;
+  height: 2px;
+  background: #db0032; 
+  z-index: 1;
+}
+
+.process-grid { 
+  display: grid; 
+  grid-template-columns: repeat(4, 1fr); 
+  gap: 20px; 
+  position: relative;
+  z-index: 2; 
+}
+
+.process-card { 
+  text-align: center;
+  padding: 0 10px;
+}
+
+
+.icon-wrapper {
+  width: 72px;
+  height: 72px;
+  border: 3px solid #db0032; 
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 24px auto;
+  background: #020617; 
+  transition: transform 0.3s ease;
+}
+
+.process-icon { 
+  width: 52px;
+  height: 52px;
+  background: #0f172a; 
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.process-icon svg {
+  stroke: #ffffff;
+}
+
+.process-card h3 {
+  font-size: 1.2rem;
+  font-weight: 600;
+  margin-bottom: 12px;
+  color: #ffffff;
+}
+
+.process-card p {
+  color: #94a3b8;
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
+
+/* ==========================================================================
+   4. Call-To-Action (CTA) Section
+   ========================================================================== */
+.portfolio-cta {
+  padding: 110px 2%; 
+  display: flex;
+  justify-content: center;
+  background-color: #f8fafc;
+}
+
+.cta-box {
+  background: #ffffff;
+  padding: 60px 40px;
+  border-radius: 30px;
+  text-align: center;
+  width: 100%;
+  max-width: 1200px; 
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.04);
+  border: 1px solid #f1f5f9;
+}
+
+.cta-box h2 { 
+  font-size: 2.4rem; 
+  color: #0f172a; 
+  margin-bottom: 18px; 
+  font-weight: 700;
+}
+
+.cta-box p { 
+  color: #64748b; 
+  font-size: 1.1rem; 
+  max-width: 600px; 
+  margin: 0 auto 35px; 
+  line-height: 1.6;
+}
+
+.cta-buttons { 
+  display: flex; 
+  justify-content: center; 
+  gap: 16px; 
+}
+
+.start-btn { 
+  background: #db0032; 
+  color: white; 
+  border: none; 
+  padding: 15px 32px; 
+  border-radius: 12px; 
+  cursor: pointer; 
+  font-weight: 600; 
+  transition: all 0.3s ease; 
+}
+
+.start-btn:hover { 
+  background: #b02a43; 
+  transform: translateY(-2px); 
+}
+
+.case-study-btn { 
+  background: #f1f5f9; 
+  color: #0f172a; 
+  border: none; 
+  padding: 15px 32px; 
+  border-radius: 12px; 
+  cursor: pointer; 
+  font-weight: 600; 
+  transition: all 0.3s ease; 
+}
+
+.case-study-btn:hover { 
+  background: #0f172a; 
+  color: white; 
+}
+
+/* ==========================================================================
+   5. Responsive Breakpoints
+   ========================================================================== */
+@media (max-width: 1024px) {
+  .portfolio-grid { 
+    grid-template-columns: repeat(2, 1fr); 
+  }
+  .process-grid { 
+    grid-template-columns: repeat(2, 1fr); 
+    gap: 45px 20px;
+  }
+  .timeline-line { 
+    display: none; 
+  }
+}
+
+@media (max-width: 768px) {
+  .portfolio-grid, 
+  .process-grid { 
+    grid-template-columns: 1fr; 
+  }
+  .portfolio-hero h2, .cta-box h2 { 
+    font-size: 2.1rem; 
+  }
+  .cta-buttons { 
+    flex-direction: column; 
+    gap: 14px;
+  }
+  .start-btn, 
+  .case-study-btn { 
+    width: 100%; 
+  }
+}

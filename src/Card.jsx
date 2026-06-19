@@ -1,6 +1,6 @@
 import React from "react";
 import "./Card.css";
-import rocketImg from "./assets/Rocket Software Image 2 image.png";
+import rocketImg from "./assets/rocket-img.png";
 
 const Card = () => {
   return (
@@ -50,7 +50,7 @@ const Card = () => {
           </div>
         </div>
 
-        {/* Right Image */}
+   
         <div className="featured-image">
           <img src={rocketImg} alt="Rocket Software" />
         </div>
