@@ -5,9 +5,6 @@ import VideoModal from "./VideoModal";
 import "./About.css";
 import Footer from "./Footer";
 import aboutHero from "./assets/abouthome.png";
-import ceoImage from "./assets/Adrian Sterling.png";
-import ctoImage from "./assets/Elena Vance.png";
-import designHead from "./assets/Julian Thorne.png";
 import visionImage from "./assets/Transformative Vision.png";
 import ContactPopup from "./ContactForm";
 import Export from "./Explore"
