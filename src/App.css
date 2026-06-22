@@ -1,0 +1,20 @@
+:root {
+  /* Global Constants for Headings */
+  --main-heading-size: 3rem;           /* Aap ise responsive banane ke liye 42px ya 48px bhi kar sakte hain */
+  --main-heading-color: #0b132b;       /* Jo bhi aapka deep custom/dark blue color hai */
+  --main-font-family: 'Poppins', sans-serif; /* Sabhi headings ke liye same font family */
+}
+/* Sabhi Hero Sections ke main H1 headings ke liye */
+.service-hero h1,
+.hero-section h1,
+.about-hero h1,
+.blog-hero h1,
+.career-hero h1,
+.contact-hero h1,
+h1.main-title {
+  font-size: var(--main-heading-size) !important;
+  color: var(--main-heading-color) !important;
+  font-family: var(--main-font-family);
+  font-weight: 700;
+  line-height: 1.2;
+}

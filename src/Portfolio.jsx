@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import "./Portfolio.css";
 import ContactPopup from "./ContactForm";
-
+import Explore from "./Explore";
 import mszSalon from "./assets/mszsalon.png";
 import chsImg from "./assets/chs.png";
 import ratlamiImg from "./assets/ratlami.png";
@@ -183,6 +183,7 @@ const Portfolio = () => {
           onClose={() => setShowPopup(false)}
         />
       </div>
+      <Explore/>
         {/* FAQ SECTION */}
 
 <section className="faq-section">
@@ -232,6 +233,7 @@ const Portfolio = () => {
   </details>
 
 </section>
+
       <Footer />
     </>
   );

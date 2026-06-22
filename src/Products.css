@@ -17,6 +17,7 @@
 .hero-left h1 {
   font-size: 3rem;
   line-height: 1.2;
+  font-size: 3rem !important; /* Size standard ho jayega */
   margin: 20px 0;
 }
 
@@ -28,6 +29,7 @@
   background: #fce8ec;
   color: #d63352;
   padding: 6px 15px;
+  
   border-radius: 50px;
   font-weight: 600;
   font-size: 0.9rem;
@@ -48,7 +50,6 @@
 .hero-right img { width: 500px; animation: float 3s ease-in-out infinite; }
 
 /* Ecosystem / Products Section */
-.ecosystem { padding: 80px 10%; text-align: center; }
 .ecosystem {
   padding: 80px 10% 40px;
   text-align: center;
@@ -69,11 +70,35 @@
   box-shadow: 0 4px 20px rgba(0,0,0,0.05);
   transition: 0.3s;
   border: 1px solid #f0f0f0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
 }
 
 .product-card:hover { transform: translateY(-10px); box-shadow: 0 10px 30px rgba(0,0,0,0.1); }
 
-.product-icon img { width: 50px; margin-bottom: 20px; }
+
+/* ============================================================
+   UPDATED: PROPERLY SCALED PRODUCT ICONS SYSTEM 
+============================================================ */
+.product-icon {
+  width: 100%;
+  height: 90px;             /* Fixed wrapper bounding area */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 24px;      /* Enhanced space underneath picture */
+}
+
+.product-icon img {
+  width: auto;
+  height: 100%;             /* Image fills the container height safely */
+  max-width: 95px;          /* Increased width to make the graphic visually larger */
+  object-fit: contain;      /* Retains aspect ratio cleanly without blurring */
+  display: block;
+}
+/* ============================================================ */
+
 
 .card-btn {
   background: #d63352;
@@ -107,17 +132,15 @@
     #1a2d92 50%,
     #2b1c7f 100%
   );
- 
-
+  
   border-radius: 20px;
   padding: 55px 40px;
-
   text-align: center;
-
   box-shadow:
     0 15px 40px rgba(0, 0, 0, 0.12),
     0 5px 15px rgba(0, 0, 0, 0.08);
 }
+
 .product-page {
   width: 100%;
 }
@@ -125,6 +148,7 @@
 .cta-section {
   text-align: center;
 }
+
 .cta-box h2 {
   color: #fff;
   font-size: 2.2rem;
@@ -165,23 +189,35 @@
 }
 
 .download-btn {
-  background: rgba(255, 255, 255, 0.18);
-  color: #fff;
-  border: 1px solid rgba(255,255,255,0.15);
-  border-radius: 8px;
-  padding: 14px 28px;
+  background-color: #003366; /* Dark Blue Color */
+  color: #ffffff;            /* White Text */
+  padding: 14px 28px;        /* Unified sizes with consult btn */
+  border: none;              
+  border-radius: 8px;        
   font-size: 14px;
   font-weight: 600;
   cursor: pointer;
-  backdrop-filter: blur(10px);
   transition: 0.3s;
 }
 
+/* Hover karne par thoda change hone ke liye */
 .download-btn:hover {
-  background: rgba(255,255,255,0.25);
+  background-color: #002244; 
 }
 
-/* Mobile */
+/* Animation */
+@keyframes float {
+  0% { transform: translateY(0px); }
+  50% { transform: translateY(-20px); }
+  100% { transform: translateY(0px); }
+}
+
+/* Responsive */
+@media (max-width: 992px) {
+  .products-grid { grid-template-columns: repeat(2, 1fr); }
+  .hero-section { flex-direction: column; text-align: center; }
+  .hero-right img { width: 300px; margin-top: 40px; }
+}
 
 @media (max-width: 768px) {
   .cta-section {
@@ -208,19 +244,6 @@
   .download-btn {
     width: 220px;
   }
-}
-/* Animation */
-@keyframes float {
-  0% { transform: translateY(0px); }
-  50% { transform: translateY(-20px); }
-  100% { transform: translateY(0px); }
-}
-
-/* Responsive */
-@media (max-width: 992px) {
-  .products-grid { grid-template-columns: repeat(2, 1fr); }
-  .hero-section { flex-direction: column; text-align: center; }
-  .hero-right img { width: 300px; margin-top: 40px; }
 }
 
 @media (max-width: 600px) {

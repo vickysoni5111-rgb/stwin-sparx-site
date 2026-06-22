@@ -1,15 +1,19 @@
 import React, { useState, useRef } from "react";
+import HiringForm from "./HiringForm";
 import "./Career.css";
 import Footer from "./Footer";
 import carrer1 from "./assets/carrer1.png";
 import office from "./assets/office.png";
 import meeting from "./assets/meeting.png";
 import coding from "./assets/coding.png";
+import Explore from "./Explore";
 
 const Career = () => {
   const [activeTab, setActiveTab] = useState("All");
-const [selectedJob, setSelectedJob] = useState(1);
+  const [selectedJob, setSelectedJob] = useState(1);
+  const [isHiringOpen, setIsHiringOpen] = useState(false); // Popup State
   const fileInputRef = useRef(null);
+
   const jobs = [
     {
       id: 1,
@@ -47,8 +51,9 @@ const [selectedJob, setSelectedJob] = useState(1);
   ];
 
   const filteredJobs = activeTab === "All" ? jobs : jobs.filter(job => job.department === activeTab);
-const handleCVClick = () => {
-    fileInputRef.current.click();
+
+  const handleCVClick = () => {
+    setIsHiringOpen(true);
   };
 
   const handleFileChange = (event) => {
@@ -57,6 +62,7 @@ const handleCVClick = () => {
       alert(`Selected file: ${file.name}`);
     }
   };
+
   return (
     <>
       <div className="career-page">
@@ -76,7 +82,16 @@ const handleCVClick = () => {
                 <button className="explore-btn" onClick={() => document.getElementById("jobs-section").scrollIntoView({ behavior: "smooth" })}>
                   Explore Roles <span className="arrow-down">↓</span>
                 </button>
-                <button className="culture-btn">Our Culture</button>
+               <button
+  className="culture-btn"
+  onClick={() =>
+    document
+      .getElementById("tech-ecosystem")
+      ?.scrollIntoView({ behavior: "smooth" })
+  }
+>
+  Our Culture
+</button>
               </div>
             </div>
             <div className="hero-image-side">
@@ -88,7 +103,7 @@ const handleCVClick = () => {
         </section>
 
         {/* TECH ECOSYSTEM SECTION */}
-        <section className="ecosystem-section">
+        <section className="ecosystem-section"  id="tech-ecosystem">
           <div className="ecosystem-container">
             <div className="ecosystem-info">
               <h2>Our Tech Ecosystem</h2>
@@ -113,7 +128,6 @@ const handleCVClick = () => {
                   <img src={meeting} alt="Team Meeting" />
                 </div>
                 <div className="img-animate-container floor-box">
-           
                   <img src={office} alt="Tech Floor" /> 
                 </div>
               </div>
@@ -156,90 +170,110 @@ const handleCVClick = () => {
 
         {/* OPEN OPPORTUNITIES (JOBS) SECTION */}
         <section className="jobs-section" id="jobs-section">
-      <div className="jobs-container-header">
-        <div className="title-area">
-          <h2>Open Opportunities</h2>
-          <p>Join a team of world-class innovators.</p>
-        </div>
-        <div className="tabs-filter">
-          {["All", "Engineering", "Design", "Research"].map((dept) => (
-            <button
-              key={dept}
-              className={`tab-btn ${activeTab === dept ? "active" : ""}`}
-              onClick={() => setActiveTab(dept)}
-            >
-              {dept === "All" ? "All Departments" : dept}
-            </button>
-          ))}
-        </div>
-      </div>
-
-      <div className="jobs-list">
-        {filteredJobs.map((job) => (
-          /* यहाँ हमने onClick जोड़ा है ताकि क्लिक करने पर वो कार्ड सिलेक्ट हो जाए और 'featured-border' क्लास लग जाए */
-          <div 
-            className={`job-row-card ${selectedJob === job.id ? "featured-border" : ""}`} 
-            key={job.id}
-            onClick={() => setSelectedJob(job.id)}
-            style={{ cursor: 'pointer' }}
-          >
-            <div className="job-details-group">
-              <div className="title-badge-row">
-                <h3>{job.title}</h3>
-                <span className={`loc-badge ${job.type.toLowerCase() === "remote" ? "badge-green" : "badge-blue"}`}>
-                  {job.type}
-                </span>
-              </div>
-              <div className="job-meta-row">
-                <span className="meta-item text-bold">
-                  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><rect x="2" y="4" width="20" height="16" rx="2"></rect><line x1="12" y1="4" x2="12" y2="20"></line></svg>
-                  {job.salary}
-                </span>
-                <span className="meta-item">
-                  {job.metaIcon}
-                  {job.meta}
-                </span>
-              </div>
+          <div className="jobs-container-header">
+            <div className="title-area">
+              <h2>Open Opportunities</h2>
+              <p>Join a team of world-class innovators.</p>
             </div>
-            <div className="job-action-group">
-              {/* यहाँ भी बटन का कलर डायनामिकली चेंज होगा जो सिलेक्टेड होगा वो btn-red बनेगा बाकी btn-dark */}
-              <button className={`view-pos-btn ${selectedJob === job.id ? "btn-red" : "btn-dark"}`}>
-                View Position
-              </button>
+            <div className="tabs-filter">
+              {["All", "Engineering", "Design", "Research"].map((dept) => (
+                <button
+                  key={dept}
+                  className={`tab-btn ${activeTab === dept ? "active" : ""}`}
+                  onClick={() => setActiveTab(dept)}
+                >
+                  {dept === "All" ? "All Departments" : dept}
+                </button>
+              ))}
             </div>
           </div>
-        ))}
-      </div>
 
-      <input 
-        type="file" 
-        ref={fileInputRef} 
-        onChange={handleFileChange} 
-        accept=".pdf,.doc,.docx" 
-        style={{ display: 'none' }} 
-      />
-
-      <p className="cv-pitch">
-        Don't see a role that fits? <span className="cv-link" onClick={handleCVClick}>Send us your CV anyway.</span>
-      </p>
-    </section>
-
-        {/* TALENT COMMUNITY BANNER */}
-        <section className="community-section">
-          <div className="community-banner-box">
-            <div className="community-content">
-              <h2>Join our talent community</h2>
-              <p>Get notified about new openings, engineering blogs, and company updates from the heart of STWIN SPARX.</p>
-            </div>
-            <div className="community-form">
-              <input type="email" placeholder="Your work email" className="talent-input" />
-              <button className="talent-submit-btn">Keep in touch</button>
-            </div>
+          <div className="jobs-list">
+            {filteredJobs.map((job) => (
+              <div 
+                className={`job-row-card ${selectedJob === job.id ? "featured-border" : ""}`} 
+                key={job.id}
+                onClick={() => setSelectedJob(job.id)}
+                style={{ cursor: 'pointer' }}
+              >
+                <div className="job-details-group">
+                  <div className="title-badge-row">
+                    <h3>{job.title}</h3>
+                    <span className={`loc-badge ${job.type.toLowerCase() === "remote" ? "badge-green" : "badge-blue"}`}>
+                      {job.type}
+                    </span>
+                  </div>
+                  <div className="job-meta-row">
+                    <span className="meta-item text-bold">
+                      <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><rect x="2" y="4" width="20" height="16" rx="2"></rect><line x1="12" y1="4" x2="12" y2="20"></line></svg>
+                      {job.salary}
+                    </span>
+                    <span className="meta-item">
+                      {job.metaIcon}
+                      {job.meta}
+                    </span>
+                  </div>
+                </div>
+                <div className="job-action-group">
+                  <button 
+                    className={`view-pos-btn ${selectedJob === job.id ? "btn-red" : "btn-dark"}`}
+                    onClick={(e) => {
+                      e.stopPropagation(); 
+                      setSelectedJob(job.id);
+                      setIsHiringOpen(true); // Popup Open
+                    }}
+                  >
+                    View Position
+                  </button>
+                </div>
+              </div>
+            ))}
           </div>
+
+          <input 
+            type="file" 
+            ref={fileInputRef} 
+            onChange={handleFileChange} 
+            accept=".pdf,.doc,.docx" 
+            style={{ display: 'none' }} 
+          />
+
+          
         </section>
 
+        <section className="community-section">
+  <div className="community-banner-box">
+
+    <div className="community-mesh-glow community-glow-1"></div>
+    <div className="community-mesh-glow community-glow-2"></div>
+
+    <div className="community-content">
+      <h2>Join Our Talent Community</h2>
+
+      <p>
+        Don't see the perfect role right now? Stay connected with us and
+        be the first to hear about future opportunities that match your skills.
+      </p>
+
+      <div className="community-btns">
+        <button
+          className="community-primary-btn"
+          onClick={() => setIsHiringOpen(true)}
+        >
+          Send Your CV
+        </button>
+
+       
       </div>
-        {/* FAQ SECTION */}
+    </div>
+
+  </div>
+</section>
+
+      </div>
+      <Explore/>
+      
+      {/* FAQ SECTION */}
 
 <section className="faq-section">
 
@@ -286,9 +320,92 @@ const handleCVClick = () => {
       following an agile delivery model.
     </p>
   </details>
+  
 
 </section>
+
       <Footer />
+
+      {/* ============================================================
+         CRITICAL POPUP FIX: INLINE OVERRIDES TO FORCE CENTER POPUP
+      ============================================================ */}
+      {isHiringOpen && (
+        <div 
+          className="hiring-popup-overlay" 
+          onClick={() => setIsHiringOpen(false)}
+          style={{
+            position: "fixed",
+            top: 0,
+            left: 0,
+            width: "100vw",
+            height: "100vh",
+            backgroundColor: "rgba(5, 12, 31, 0.75)",
+            backdropFilter: "blur(10px)",
+            WebkitBackdropFilter: "blur(10px)",
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "center",
+            zIndex: 999999,
+            padding: "20px"
+          }}
+        >
+          <div 
+            className="hiring-popup-content" 
+            onClick={(e) => e.stopPropagation()}
+            style={{
+              position: "relative",
+              width: "100%",
+              maxWidth: "850px",
+              maxHeight: "85vh",
+              backgroundColor: "#ffffff",
+              borderRadius: "24px",
+              boxShadow: "0 30px 80px rgba(0,0,0,0.4)",
+              display: "flex",
+              flexDirection: "column",
+              overflow: "hidden"
+            }}
+          >
+            
+            {/* Modal Top Close Trigger Icon */}
+            <button 
+              className="hiring-modal-close" 
+              onClick={() => setIsHiringOpen(false)}
+              style={{
+                position: "absolute",
+                top: "15px",
+                right: "20px",
+                backgroundColor: "#f3f4f6",
+                border: "none",
+                fontSize: "26px",
+                width: "40px",
+                height: "40px",
+                borderRadius: "50%",
+                color: "#1f2937",
+                cursor: "pointer",
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "center",
+                zIndex: 1000
+              }}
+            >
+              &times;
+            </button>
+            
+            {/* Scroll Container Area */}
+            <div 
+              className="hiring-modal-scroll-area"
+              style={{
+                padding: "30px 20px",
+                overflowY: "auto",
+                width: "100%"
+              }}
+            >
+              <HiringForm />
+            </div>
+
+          </div>
+        </div>
+      )}
     </>
   );
 };

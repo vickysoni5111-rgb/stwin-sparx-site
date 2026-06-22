@@ -2,9 +2,9 @@ import React, { useState } from "react";
 import "./Products.css";
 import Footer from "./Footer";
 import ContactPopup from "./ContactForm";
-
+import Explore from "./Explore";
 import rocketImg from "./assets/rocket-img.png";
-
+import VideoModal from "./VideoModal";
 import schoolImg from "./assets/school-erp.png";
 import hospitalImg from "./assets/hospital-hms.png";
 import hrImg from "./assets/hr-hrms.png";
@@ -14,7 +14,7 @@ import travelImg from "./assets/travel-booking.png";
 
 const Product = () => {
   const [showPopup, setShowPopup] = useState(false);
-
+const [isVideoOpen, setIsVideoOpen] = useState(false);
   const products = [
     {
       title: "School Management ERP",
@@ -83,9 +83,12 @@ const Product = () => {
                 Explore Catalog
               </button>
 
-              <button className="secondary-btn">
-                Watch Showcase
-              </button>
+            <button
+  className="secondary-btn"
+  onClick={() => setIsVideoOpen(true)}
+>
+  Watch Showcase
+</button>
             </div>
           </div>
 
@@ -157,7 +160,7 @@ const Product = () => {
           isOpen={showPopup}
           onClose={() => setShowPopup(false)}
         />
-
+    <Explore />
         {/* ================= FOOTER ================= */}
   {/* FAQ SECTION */}
 
@@ -208,6 +211,10 @@ const Product = () => {
   </details>
 
 </section>
+<VideoModal
+  isOpen={isVideoOpen}
+  onClose={() => setIsVideoOpen(false)}
+/>
         <Footer />
       </div>
     </>

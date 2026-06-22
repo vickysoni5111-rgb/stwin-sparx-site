@@ -5,6 +5,7 @@ import Footer from "./Footer";
 
 import contactImage from "./assets/contact.png";
 import udaipurImage from "./assets/udaipur.png";
+import Explore from "./Explore";
 
 const Contact = () => {
     const [showPopup, setShowPopup] = useState(false);
@@ -187,65 +188,93 @@ const Contact = () => {
 
           </div>
 
-          <div className="project-right">
+        <div className="project-right">
+  <form onSubmit={(e) => e.preventDefault()}>
+    
+    {/* ROW 1: Personal Identification */}
+    <div className="row">
+      <div className="input-field-group">
+        <input type="text" placeholder="Full Name" required />
+      </div>
+      <div className="input-field-group">
+        <input type="email" placeholder="Business Email" required />
+      </div>
+    </div>
 
-            <form>
+    {/* ROW 2: Corporate & Communication Details */}
+    <div className="row">
+      <div className="input-field-group">
+        <input type="text" placeholder="Company Name" />
+      </div>
+      <div className="input-field-group">
+        <input 
+          type="tel" 
+          placeholder="Contact Number (e.g., +91 98765 43210)" 
+          pattern="[0-9+ ]{10,15}" 
+          required 
+        />
+      </div>
+    </div>
 
-              <div className="row">
+    {/* ROW 3: Core Requirements Selection */}
+    <div className="row">
+      <div className="input-field-group">
+        <select required defaultValue="">
+          <option value="" disabled>Select a Service</option>
+          <option>Web Engineering</option>
+          <option>Mobile Development</option>
+          <option>AI & Machine Learning</option>
+          <option>Cloud Architecture</option>
+          <option>Cybersecurity</option>
+        </select>
+      </div>
+      <div className="input-field-group">
+        <select required defaultValue="">
+          <option value="" disabled>Estimated Budget Bracket</option>
+          <option>Less than $5,000</option>
+          <option>$5,000 - $20,000</option>
+          <option>$20,000 - $50,000</option>
+          <option>$50,000+</option>
+        </select>
+      </div>
+    </div>
 
-                <input
-                  type="text"
-                  placeholder="Full Name"
-                />
+    {/* ROW 4: Location & Timelines */}
+    <div className="row">
+      <div className="input-field-group">
+        <input type="text" placeholder="Business Location (City, Country)" required />
+      </div>
+      <div className="input-field-group">
+        <select required defaultValue="">
+          <option value="" disabled>Expected Project Timeline</option>
+          <option>Urgent (Less than 1 month)</option>
+          <option>1 to 3 Months</option>
+          <option>3 to 6 Months</option>
+          <option>Flexible / Long-term</option>
+        </select>
+      </div>
+    </div>
 
-                <input
-                  type="email"
-                  placeholder="Business Email"
-                />
+    {/* ROW 5: Web Presence Reference */}
+    <div className="full-width">
+      <input type="url" placeholder="Current Website URL / LinkedIn Profile (Optional)" />
+    </div>
 
-              </div>
+   
 
-              <div className="row">
+    {/* ROW 7: Detailed Description Box */}
+    <div className="input-field-group">
+      <textarea rows="5" placeholder="Project Details & Specific Requirements..." required></textarea>
+    </div>
 
-                <input
-                  type="text"
-                  placeholder="Company Name"
-                />
-                
+    {/* SUBMIT TRIGGERS BUTTON */}
+    <button type="submit" className="proposal-btn">
+      <span className="btn-text">Send Inquiry Proposal</span>
+      <span className="btn-shine"></span>
+    </button>
 
-                <select>
-                  <option>Select a Service</option>
-                  <option>Web Engineering</option>
-                  <option>Mobile Development</option>
-                  <option>AI & Machine Learning</option>
-                  <option>Cloud Architecture</option>
-                  <option>Cybersecurity</option>
-                </select>
-
-              </div>
-
-              <textarea
-                rows="6"
-                placeholder="Project Details"
-              ></textarea>
-<div className="full-width">
-  <input
-    type="text"
-    placeholder="Blog Topic / Subject"
-    className="blog-input"
-  />
+  </form>
 </div>
-              <button
-                type="submit"
-                className="proposal-btn"
-              >
-                Send Inquiry Proposal
-              </button>
-
-            </form>
-
-          </div>
-
         </section>
         {/* GLOBAL ECOSYSTEM */}
 
@@ -290,6 +319,7 @@ const Contact = () => {
 </section>
 
 </div>
+<Explore/>
   {/* FAQ SECTION */}
 
 <section className="faq-section">
@@ -337,12 +367,16 @@ const Contact = () => {
       following an agile delivery model.
     </p>
   </details>
+  
 
 </section>
+
+
 <ContactPopup
   isOpen={showPopup}
   onClose={() => setShowPopup(false)}
 />
+
       <Footer />
     </>
   );

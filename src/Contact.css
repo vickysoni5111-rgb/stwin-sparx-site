@@ -56,9 +56,63 @@
   font-weight:600;
 }
 
-.contact-right img{
-  width:100%;
-  max-width:520px;
+/* ============================================================
+   PURE CREATIVE FLOATING IMAGE ANIMATION (FIXED COMPATIBILITY)
+============================================================ */
+.contact-right img {
+  width: 100%;
+  max-width: 520px;
+  border: none !important;
+  box-shadow: none !important;
+  background: transparent !important;
+  outline: none !important;
+
+  /* Single Combined Animation Pipeline to prevent property overriding */
+  animation: combinedLiquidMotion 10s infinite ease-in-out;
+  
+  /* GPU Hardware acceleration */
+  will-change: transform;
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Micro interaction hover effect */
+.contact-right img:hover {
+  /* Hover par animation chalti rahegi aur halka sa scale-up overlay ho jayega */
+  transform: scale(1.05) !important;
+}
+
+/* ------------------------------------------------------------
+   MERGED ANIMATION: Smooth Continuous Fluid Movement & Tilt
+------------------------------------------------------------ */
+@keyframes combinedLiquidMotion {
+  0% {
+    transform: translate(0px, 0px) perspective(1000px) rotateX(0deg) rotateY(0deg) rotateZ(0deg);
+  }
+  25% {
+    transform: translate(12px, -20px) perspective(1000px) rotateX(2.5deg) rotateY(-2deg) rotateZ(0.5deg);
+  }
+  50% {
+    transform: translate(-15px, -35px) perspective(1000px) rotateX(-2deg) rotateY(3deg) rotateZ(-1deg);
+  }
+  75% {
+    transform: translate(-6px, -15px) perspective(1000px) rotateX(1.5deg) rotateY(-1deg) rotateZ(0deg);
+  }
+  100% {
+    transform: translate(0px, 0px) perspective(1000px) rotateX(0deg) rotateY(0deg) rotateZ(0deg);
+  }
+}
+
+/* ------------------------------------------------------------
+   ADAPTIVE RESPONSIVENESS (MOBILE ACCELERATION)
+------------------------------------------------------------ */
+@media (max-width: 768px) {
+  .contact-right img {
+    max-width: 85%;
+    margin: 20px auto;
+    display: block;
+    /* Keeps the same smooth motion on mobile */
+    animation: combinedLiquidMotion 9s infinite ease-in-out;
+  }
 }
 
 /* CARDS */

@@ -75,7 +75,7 @@ body{
   font-weight:800;
   line-height:1.08;
   letter-spacing:-2px;
-
+font-size: 3rem !important; /* Size standard ho jayega */
   color:#071952;
 
   margin-bottom:22px;
@@ -83,6 +83,7 @@ body{
 
 .hero-left h1 span{
   color:#e11d48;
+  font-size: 3rem !important; /* Size standard ho jayega */
 }
 
 .hero-left p{
@@ -142,6 +143,104 @@ body{
 .btn-secondary:hover{
   background:#071952;
   color:#fff;
+}
+/* ============================================================
+   HERO BUTTONS CONTAINER (Flexbox Wrapper)
+============================================================ */
+.hero-buttons {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  margin-top: 24px;
+}
+
+/* Base Common Button Styles for Consistency */
+.btn-primary,
+.btn-secondary {
+  padding: 14px 28px;
+  font-size: 16px;
+  font-weight: 600;
+  border-radius: 8px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  box-sizing: border-box;
+}
+
+/* ------------------------------------------------------------
+   1. PRIMARY BUTTON STYLE (Start Your Project)
+------------------------------------------------------------ */
+.btn-primary {
+  background-color: #db0032; /* Red Main Brand Color */
+  color: #ffffff;
+  border: 2px solid #db0032;
+  box-shadow: 0 4px 14px rgba(219, 0, 50, 0.2);
+}
+
+.btn-primary:hover {
+  background-color: #be002b;
+  border-color: #be002b;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(219, 0, 50, 0.3);
+}
+
+.btn-primary:active {
+  transform: translateY(0);
+}
+
+/* ------------------------------------------------------------
+   2. SECONDARY BUTTON STYLE (Book Free Consultation)
+------------------------------------------------------------ */
+.btn-secondary {
+  background-color: transparent;
+  color: #0b132b; /* Dark Navy Blue */
+  border: 2px solid #0b132b;
+}
+
+/* Hover over secondary: Turns Dark Blue */
+.btn-secondary:hover {
+  background-color: #0b132b;
+  color: #ffffff;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(11, 19, 43, 0.15);
+}
+
+/* State: Jab user click kar dega (isConsulted becomes true) */
+.btn-secondary.btn-dark-blue {
+  background-color: #0b132b !important; /* Permanent Dark Blue */
+  color: #ffffff !important;
+  border-color: #0b132b !important;
+  box-shadow: none;
+  transform: none;
+}
+
+/* Clicked state ke baad agar mouse upar le jayein (thoda deep shift color) */
+.btn-secondary.btn-dark-blue:hover {
+  background-color: #1c2541 !important; 
+  border-color: #1c2541 !important;
+}
+
+.btn-secondary:active {
+  transform: translateY(0);
+}
+
+/* ------------------------------------------------------------
+   MOBILE RESPONSIVENESS (Stack buttons beautifully)
+------------------------------------------------------------ */
+@media (max-width: 600px) {
+  .hero-buttons {
+    flex-direction: column;
+    width: 100%;
+    gap: 12px;
+  }
+  
+  .btn-primary,
+  .btn-secondary {
+    width: 100%; /* Mobile par full width touch response targets */
+  }
 }
 
 /* IMAGE */
@@ -278,6 +377,7 @@ body{
   font-size: 44px;
   font-weight: 800;
   color: #071952;
+  font-size: 3rem !important; /* Size standard ho jayega */
   margin-bottom: 15px;
 }
 

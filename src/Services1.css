@@ -1,13 +1,5 @@
 /* ============================================================
-   SERVICES1.CSS  —  STWIN SPARX  |  Services Page
-   Font   : Inter (Google Fonts)
-   Palette:
-      Navy   #081c4f
-      Red    #e6004d
-      Blue   #2563eb
-      BG     #f5f7fb
-      Card   #ffffff
-      Muted  #6a7283
+   SERVICES1.CSS — STWIN SPARX | Production Ready
 ============================================================ */
 
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
@@ -23,9 +15,6 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-/* ============================================================
-   PAGE WRAPPER
-============================================================ */
 .service-page {
   width: 100%;
   background: #f5f7fb;
@@ -33,155 +22,138 @@ body {
 }
 
 /* ============================================================
-   HERO  —  two-column flex, image ALWAYS fills its column
+   HERO SECTION
 ============================================================ */
 .service-hero {
   max-width: 1250px;
   margin: 0 auto;
-  padding: 80px 40px;
+  padding: 100px 40px;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 60px;
 }
 
-/* LEFT COLUMN */
 .service-left {
-  flex: 1 1 0;
+  flex: 1;
   min-width: 0;
+  text-align: left;
 }
 
+/* Pink Color Tag Styling */
 .service-tag {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  padding: 8px 16px;
-  border-radius: 50px;
-  background: #edf2ff;
-  color: #0a1f5c;
-  font-size: 11px;
+  padding: 4px 0;
+  color: #e6004d; /* Pure Pink/Crimson Tone */
+  font-size: 12px;
   font-weight: 700;
   letter-spacing: 0.08em;
-  text-transform: uppercase;
-  margin-bottom: 24px;
+  margin-bottom: 16px;
 }
 
+/* Hero Heading - Formatted for clean 2 lines */
 .service-left h1 {
-  font-size: 52px;
+  max-width: 600px; 
+  font-size: 48px;
   font-weight: 800;
-  line-height: 1.13;
+  line-height: 1.2;
   color: #081c4f;
-  margin-bottom: 22px;
-  letter-spacing: -0.5px;
+  margin-bottom: 20px;
+  font-size: 3rem !important; /* Size standard ho jayega */
+  letter-spacing: -1px;
 }
 
 .service-left h1 span {
   color: #e6004d;
-  position: relative;
-  display: inline-block;
-}
-
-/* subtle gradient underline accent */
-.service-left h1 span::after {
-  content: '';
-  position: absolute;
-  bottom: -4px;
-  left: 0;
-  width: 100%;
-  height: 3px;
-  border-radius: 4px;
-  background: linear-gradient(90deg, #e6004d, #ff6b9d);
-  opacity: 0.4;
+  font-size: 3rem !important; /* Size standard ho jayega */
 }
 
 .service-left p {
-  max-width: 480px;
-  font-size: 16px;
-  line-height: 1.85;
+  max-width: 520px;
+  font-size: 15px;
+  line-height: 1.65;
   color: #5d6475;
-  margin-bottom: 36px;
+  margin-bottom: 32px;
 }
 
-/* BUTTONS */
 .hero-btns {
   display: flex;
   gap: 14px;
   flex-wrap: wrap;
 }
 
+/* BUTTONS */
 .primary-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 14px 28px;
+  padding: 13px 26px;
   border: none;
-  border-radius: 10px;
-  background: linear-gradient(135deg, #ff0057 0%, #cc003e 100%);
+  border-radius: 8px;
+  background: #e6004d;
   color: #fff;
   font-family: inherit;
-  font-size: 15px;
+  font-size: 14.5px;
   font-weight: 600;
   cursor: pointer;
-  box-shadow: 0 6px 20px rgba(230, 0, 77, 0.30);
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  box-shadow: 0 4px 15px rgba(230, 0, 77, 0.2);
+  transition: all 0.3s ease;
 }
 
 .primary-btn:hover {
+  background: #cc0044;
   transform: translateY(-2px);
-  box-shadow: 0 10px 28px rgba(230, 0, 77, 0.42);
+  box-shadow: 0 6px 20px rgba(230, 0, 77, 0.3);
 }
 
 .secondary-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 14px 28px;
-  border-radius: 10px;
+  padding: 13px 26px;
+  border-radius: 8px;
   border: 1.5px solid #d5dae8;
   background: #fff;
   color: #081c4f;
   font-family: inherit;
-  font-size: 15px;
+  font-size: 14.5px;
   font-weight: 600;
   cursor: pointer;
-  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  transition: all 0.3s ease;
 }
 
 .secondary-btn:hover {
-  border-color: #2563eb;
-  box-shadow: 0 4px 16px rgba(37, 99, 235, 0.12);
+  border-color: #081c4f;
+  background: #fafafa;
+  transform: translateY(-2px);
 }
 
-/* RIGHT COLUMN */
+/* HERO IMAGE & FLOATING ANIMATION */
 .service-right {
-  flex: 1 1 0;
-  min-width: 0;
+  flex: 1;
   display: flex;
-  justify-content: center;
+  justify-content: flex-end;
   align-items: center;
 }
 
 .hero-img-wrapper {
   width: 100%;
-  max-width: 540px;
-  border-radius: 24px;
+  max-width: 480px;
+  border-radius: 20px;
   overflow: hidden;
-  background: #eef1f8;
-  box-shadow:
-    0 4px 6px rgba(0, 0, 0, 0.04),
-    0 20px 60px rgba(8, 28, 79, 0.10);
-  transition: transform 0.4s ease;
-}
-
-.hero-img-wrapper:hover {
-  transform: translateY(-6px);
+  box-shadow: 0 15px 45px rgba(0,0,0,0.05);
 }
 
 .hero-img-wrapper img {
   width: 100%;
   height: auto;
   display: block;
-  object-fit: cover;
+}
+
+.floating-animation {
+  animation: floatLoop 4s ease-in-out infinite;
+}
+
+@keyframes floatLoop {
+  0% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+  100% { transform: translateY(0px); }
 }
 
 /* ============================================================
@@ -190,78 +162,76 @@ body {
 .services-section {
   max-width: 1250px;
   margin: 0 auto;
-  padding: 20px 40px 90px;
+  padding: 40px 40px 100px;
 }
 
 .services-section h2 {
   text-align: center;
-  font-size: 38px;
+  font-size: 34px;
   font-weight: 800;
   color: #081c4f;
-  letter-spacing: -0.3px;
-  margin-bottom: 14px;
+  margin-bottom: 12px;
 }
 
 .section-subtitle {
   text-align: center;
-  max-width: 640px;
+  max-width: 600px;
   margin: 0 auto 52px;
-  font-size: 16px;
+  font-size: 15px;
   color: #687082;
-  line-height: 1.75;
+  line-height: 1.6;
 }
 
 .services-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-  gap: 22px;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 24px;
 }
 
 .service-card {
   background: #fff;
-  padding: 32px 28px;
-  border-radius: 20px;
-  border: 1.5px solid #edf0f8;
-  cursor: default;
-  transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+  padding: 40px 32px;
+  border-radius: 16px;
+  border: 1px solid #edf0f8;
+  transition: all 0.3s ease;
 }
 
 .service-card:hover {
-  transform: translateY(-8px);
+  transform: translateY(-6px);
   border-color: #2563eb;
-  box-shadow: 0 12px 32px rgba(37, 99, 235, 0.16);
+  box-shadow: 0 15px 35px rgba(37, 99, 235, 0.08);
 }
 
 .service-icon {
-  width: 62px;
-  height: 62px;
-  border-radius: 16px;
-  background: linear-gradient(135deg, #eef3ff 0%, #e4ebff 100%);
+  width: 50px;
+  height: 50px;
+  border-radius: 12px;
+  background: #edf2ff;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 26px;
+  font-size: 20px;
   color: #2563eb;
-  margin-bottom: 22px;
-  transition: background 0.3s ease, color 0.3s ease;
+  margin-bottom: 24px;
+  transition: all 0.3s ease;
 }
 
 .service-card:hover .service-icon {
-  background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+  background: #2563eb;
   color: #fff;
 }
 
 .service-card h3 {
-  font-size: 17px;
+  font-size: 18px;
   font-weight: 700;
   color: #081c4f;
-  margin-bottom: 10px;
+  margin-bottom: 12px;
 }
 
 .service-card p {
   font-size: 14px;
   color: #6a7283;
-  line-height: 1.75;
+  line-height: 1.6;
   margin-bottom: 24px;
 }
 
@@ -270,208 +240,175 @@ body {
   align-items: center;
   gap: 6px;
   color: #e6004d;
-  font-size: 14px;
+  font-size: 13.5px;
   font-weight: 700;
   transition: gap 0.2s ease;
 }
 
 .service-card:hover .explore-link {
-  gap: 10px;
+  gap: 12px;
 }
-
 /* ============================================================
-   CTA SECTION
+   UPDATED CTA SECTION (PERFECTLY BALANCED LAYOUT)
 ============================================================ */
 .cta-section {
-  background: linear-gradient(135deg, #00124f 0%, #170032 100%);
-  padding: 90px 60px;
   display: flex;
-  justify-content: space-between;
+  justify-content: center; /* Centered structure */
   align-items: center;
-  gap: 60px;
+  gap: 140px; /* Ekdum perfect balance gap — na zyada door, na chipka hua */
+  background: linear-gradient(135deg, #020722 0%, #0d0630 100%);
+  padding: 100px 40px; /* Clean vertical spacing */
+  position: relative;
+  overflow: hidden;
+  color: #ffffff;
 }
 
+/* Left Content Block */
 .cta-left {
-  max-width: 520px;
+  max-width: 480px; /* Proper container width for original text wrapping */
+  text-align: left;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
 }
 
 .cta-left h2 {
-  font-size: 42px;
-  font-weight: 800;
-  color: #fff;
-  line-height: 1.2;
-  letter-spacing: -0.4px;
-  margin-bottom: 18px;
+  font-size: 2.3rem;
+  font-weight: 700;
+  line-height: 1.25;
+  margin-bottom: 16px; /* Balanced spacing below title */
+  letter-spacing: -0.5px;
 }
 
 .cta-left p {
-  font-size: 16px;
-  color: rgba(255, 255, 255, 0.72);
-  line-height: 1.8;
-  margin-bottom: 34px;
+  font-size: 1rem;
+  color: #8c94b7;
+  line-height: 1.6;
+  margin-bottom: 32px; /* Perfect breathing space above buttons */
 }
 
 .cta-buttons {
   display: flex;
-  gap: 14px;
-  flex-wrap: wrap;
+  gap: 16px;
+  justify-content: flex-start;
 }
 
-.dark-btn {
-  background: transparent;
-  border: 1.5px solid rgba(255, 255, 255, 0.25);
-  color: #fff;
-}
-
-.dark-btn:hover {
-  border-color: rgba(255, 255, 255, 0.60);
-  box-shadow: none;
-}
-
+/* Right Side Stats Numeric Cards Grid */
 .stats-grid {
   display: grid;
-  grid-template-columns: repeat(2, 200px);
-  gap: 18px;
-  flex-shrink: 0;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px; /* Standard spacing between small cards */
+  max-width: 460px;
+  z-index: 2;
 }
 
 .stat-card {
-  background: rgba(255, 255, 255, 0.06);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border: 1px solid rgba(255, 255, 255, 0.10);
-  border-radius: 18px;
-  padding: 30px 20px;
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 14px;
+  padding: 28px 36px;
   text-align: center;
-  transition: background 0.25s ease, transform 0.25s ease;
+  min-width: 180px;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  transition: transform 0.3s ease, border-color 0.3s ease;
 }
 
 .stat-card:hover {
-  background: rgba(255, 255, 255, 0.10);
   transform: translateY(-4px);
+  border-color: rgba(230, 0, 77, 0.4); /* Smooth interaction */
 }
 
 .stat-card h3 {
-  font-size: 38px;
-  font-weight: 800;
-  color: #fff;
-  letter-spacing: -1px;
-  margin-bottom: 8px;
-  line-height: 1;
+  font-size: 2.4rem;
+  font-weight: 700;
+  margin: 0 0 6px 0;
+  color: #ffffff;
 }
 
 .stat-card span {
-  font-size: 11px;
+  font-size: 0.75rem;
   font-weight: 600;
-  letter-spacing: 0.10em;
-  text-transform: uppercase;
-  color: rgba(255, 255, 255, 0.55);
+  color: #6d7599;
+  letter-spacing: 0.6px;
 }
 
+/* Responsive Fixes for iPad and Mobile Screens */
+@media (max-width: 1024px) {
+  .cta-section {
+    gap: 60px; /* Tablet screens par safely gap adjust hoga */
+    padding: 80px 30px;
+  }
+}
+
+@media (max-width: 900px) {
+  .cta-section {
+    flex-direction: column;
+    padding: 70px 24px;
+    gap: 45px; /* Mobile layout stacking */
+    text-align: center;
+  }
+  .cta-left {
+    max-width: 100%;
+    text-align: center;
+    align-items: center;
+  }
+  .cta-buttons {
+    justify-content: center;
+  }
+  .stats-grid {
+    max-width: 100%;
+    width: 100%;
+  }
+}
+
+@media (max-width: 480px) {
+  .stats-grid {
+    grid-template-columns: 1fr; /* Single column on tiny screens */
+  }
+}
 /* ============================================================
-   RESPONSIVE — TABLET ≤992px
+   RESPONSIVE DESIGN
 ============================================================ */
 @media (max-width: 992px) {
   .service-hero {
     flex-direction: column;
     text-align: center;
-    padding: 60px 28px;
-    gap: 48px;
+    padding: 60px 24px;
+    gap: 40px;
   }
-
-  .service-left p {
-    margin: 0 auto 30px;
-  }
-
-  .hero-btns {
-    justify-content: center;
-  }
-
-  .hero-img-wrapper {
-    max-width: 460px;
-  }
-
-  .services-section {
-    padding: 20px 28px 70px;
-  }
+  
+  .service-left { text-align: center; }
+  .service-left h1 { margin-left: auto; margin-right: auto; }
+  .service-left p { margin: 0 auto 30px; }
+  .hero-btns { justify-content: center; }
+  .service-right { justify-content: center; }
 
   .cta-section {
     flex-direction: column;
-    text-align: center;
-    padding: 70px 28px;
-    gap: 50px;
+    padding: 70px 24px;
+    gap: 40px;
   }
-
   .cta-left {
     max-width: 100%;
+    text-align: center;
   }
-
-  .cta-buttons {
-    justify-content: center;
-  }
-
+  .cta-buttons { justify-content: center; }
   .stats-grid {
-    grid-template-columns: repeat(2, 1fr);
+    max-width: 100%;
     width: 100%;
-    max-width: 440px;
-    margin: 0 auto;
   }
 }
 
-/* ============================================================
-   RESPONSIVE — MOBILE ≤640px
-============================================================ */
 @media (max-width: 640px) {
-  .service-left h1 {
-    font-size: 34px;
-  }
-
-  .hero-img-wrapper {
-    max-width: 100%;
-    border-radius: 16px;
-  }
-
-  .services-section h2 {
-    font-size: 28px;
-  }
-
-  .section-subtitle {
-    font-size: 15px;
-  }
-
-  .services-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .cta-left h2 {
-    font-size: 30px;
-  }
-
-  .stats-grid {
-    grid-template-columns: repeat(2, 1fr);
-    max-width: 100%;
-  }
-
-  .stat-card h3 {
-    font-size: 30px;
-  }
-
-  .primary-btn,
-  .secondary-btn {
-    width: 100%;
-    justify-content: center;
-  }
+  .service-left h1 { font-size: 34px; }
+  .services-section h2, .faq-section h2, .cta-left h2 { font-size: 26px; }
+  .stats-grid { grid-template-columns: 1fr; }
+  .primary-btn, .secondary-btn { width: 100%; justify-content: center; }
 }
 
-/* ============================================================
-   ACCESSIBILITY — reduce motion
-============================================================ */
-@media (prefers-reduced-motion: reduce) {
-  .service-card,
-  .hero-img-wrapper,
-  .primary-btn,
-  .secondary-btn,
-  .stat-card {
-    transition: none !important;
-  }
+.service-card-img {
+  width: 40px;      /* Aap apne UI ke hisab se size thoda adjust kar sakte hain */
+  height: 40px;
+  object-fit: contain;
 }

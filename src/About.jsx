@@ -1,5 +1,7 @@
 
 import React, { useState } from "react";
+import { Link } from "react-router-dom";
+import VideoModal from "./VideoModal";
 import "./About.css";
 import Footer from "./Footer";
 import aboutHero from "./assets/abouthome.png";
@@ -8,9 +10,12 @@ import ctoImage from "./assets/Elena Vance.png";
 import designHead from "./assets/Julian Thorne.png";
 import visionImage from "./assets/Transformative Vision.png";
 import ContactPopup from "./ContactForm";
+import Export from "./Explore"
 const About = () => {
   const [activeCard, setActiveCard] = useState(0);
 const [isPopupOpen, setIsPopupOpen] = useState(false);
+const [isStoryOpen, setIsStoryOpen] = useState(false);
+const youtubeVideoId = "9vjrI7T8rays";
   return (
     <>
       <div className="about-page">
@@ -37,13 +42,17 @@ const [isPopupOpen, setIsPopupOpen] = useState(false);
             </p>
 
             <div className="about-buttons">
-              <button className="portfolio-btn">
-                View Our Portfolio
-              </button>
+             
 
-              <button className="story-btn">
-                ▶ Watch Our Story
-              </button>
+              <button 
+  className="portfolio-btn" 
+  onClick={() => window.location.href = "/portfolio"}
+>
+  View Our Portfolio
+</button>
+<button className="story-btn" onClick={() => setIsStoryOpen(true)}>
+              ▶ Watch Our Story
+            </button>
             </div>
           </div>
 
@@ -222,70 +231,6 @@ const [isPopupOpen, setIsPopupOpen] = useState(false);
           </div>
         </section>
 
-        {/* TEAM */}
-       {/* TEAM */}
-<section className="team-section">
-  <div className="team-header">
-    <div>
-      <h2>Meet the Visionaries</h2>
-      <p>
-        A team of seasoned professionals dedicated
-        to steering STWIN SPARX forward.
-      </p>
-    </div>
-
-    <button className="join-btn">
-      Join Our Team →
-    </button>
-  </div>
-
-  <div className="team-grid">
-    <div
-      className={`team-card ${activeCard === 0 ? "active-team" : ""}`}
-      onClick={() => setActiveCard(0)}
-    >
-      <img src={ceoImage} alt="Adrian Sterling" />
-      <div className="team-info">
-        <h3>Adrian Sterling</h3>
-        <p>Chief Executive Officer</p>
-        <div className="team-icons">
-          <span className="material-symbols-outlined">share</span>
-          <span className="material-symbols-outlined">mail</span>
-        </div>
-      </div>
-    </div>
-
-    <div
-      className={`team-card ${activeCard === 1 ? "active-team" : ""}`}
-      onClick={() => setActiveCard(1)}
-    >
-      <img src={ctoImage} alt="Elena Vance" />
-      <div className="team-info">
-        <h3>Elena Vance</h3>
-        <p>Chief Technology Officer</p>
-        <div className="team-icons">
-          <span className="material-symbols-outlined">share</span>
-          <span className="material-symbols-outlined">mail</span>
-        </div>
-      </div>
-    </div>
-
-    <div
-      className={`team-card ${activeCard === 2 ? "active-team" : ""}`}
-      onClick={() => setActiveCard(2)}
-    >
-      <img src={designHead} alt="Julian Thorne" />
-      <div className="team-info">
-        <h3>Julian Thorne</h3>
-        <p>Head of Design</p>
-        <div className="team-icons">
-          <span className="material-symbols-outlined">share</span>
-          <span className="material-symbols-outlined">mail</span>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
 
         {/* GLOBAL */}
         <section className="global-section">
@@ -357,7 +302,16 @@ const [isPopupOpen, setIsPopupOpen] = useState(false);
   onClose={() => setIsPopupOpen(false)}
 />
       </div>
+{/* ============================================================
+         ALAG SEPARATE VIDEO MODAL SECTION
+      ============================================================ */}
+      <VideoModal 
+        isOpen={isStoryOpen} 
+        onClose={() => setIsStoryOpen(false)} 
+        videoId={youtubeVideoId} 
+      />
 
+      <Export/>
   {/* FAQ SECTION */}
 
 <section className="faq-section">
@@ -405,8 +359,10 @@ const [isPopupOpen, setIsPopupOpen] = useState(false);
       following an agile delivery model.
     </p>
   </details>
+  
 
 </section>
+
       <Footer />
     </>
   );

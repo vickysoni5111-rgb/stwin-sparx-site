@@ -321,3 +321,12 @@
     max-width: 100%; /* मोबाइल पर इनपुट बॉक्स को पूरी विड्थ दी */
   }
 }
+.footer-nav-link {
+  text-decoration: none; /* Link underline hatane ke liye */
+  color: inherit;       /* Parent element ka color inherit karne ke liye */
+  transition: 0.3s;
+}
+
+.footer-nav-link:hover {
+  color: #e6004d;       /* Hover par halka color change effect (optional) */
+}

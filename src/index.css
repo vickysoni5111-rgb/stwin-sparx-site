@@ -1,0 +1,7 @@
+/* index.css me yeh ek class daal dein */
+.global-page-heading {
+  font-size: 3rem !important; /* Size standard ho jayega */
+  color: #0b132b !important;   /* Color fix ho jayega */
+  font-weight: 700;
+  line-height: 1.2;
+}

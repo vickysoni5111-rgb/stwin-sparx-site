@@ -22,7 +22,43 @@
   70% { box-shadow: 0 0 0 12px rgba(219, 0, 50, 0); }
   100% { box-shadow: 0 0 0 0 rgba(219, 0, 50, 0); }
 }
+/* ============================================================
+   FUTURE SECTION HEADING (About Page Content Match)
+============================================================ */
 
+/* Main Container ko About page jitna content size dene ke liye */
+.future-section-container {
+  max-width: 1246px;
+  margin: 0 auto;
+  padding: 0 40px;
+  width: 100%;
+}
+
+/* Heading sizing exactly matching '.about-left h2' */
+.future-section-container h1 {
+  max-width: 600px; /* Taki text beautifully wrap ho */
+  font-size: 40px;  /* Exactly matched with About Hero Heading */
+  font-weight: 800;
+  line-height: 1.1;  /* Clean line gap bina text overlap ke */
+  color: #081c4f;   /* Corporate Deep Navy Blue */
+  margin-bottom: 20px;
+  letter-spacing: -1px;
+}
+
+/* Brand Highlight Color (STWIN SPARX) */
+.future-section-container h1 .brand-highlight {
+  color: #e6004d; /* Pure Brand Pink Color */
+}
+
+/* Responsive Scaling for smaller devices */
+@media (max-width: 768px) {
+  .future-section-container {
+    padding: 0 20px;
+  }
+  .future-section-container h1 {
+    font-size: 36px; /* Matched with responsive About layout */
+  }
+}
 /* ==========================================================================
    3. Hero Section
    ========================================================================== */
@@ -34,7 +70,7 @@
 .hero-container {
   max-width: 1200px;
   margin: 0 auto;
-  display: grid;
+
   grid-template-columns: 1.1fr 0.9fr;
   gap: 50px;
   align-items: center;
@@ -534,113 +570,448 @@
 /* ==========================================================================
    6. TALENT COMMUNITY BANNER SECTION
    ========================================================================== */
+/* ============================================================
+   UPDATED HIGH-END TALENT COMMUNITY BANNER DESIGN
+============================================================ */
+/* ============================================================
+/* =========================================
+   TALENT COMMUNITY SECTION
+========================================= */
 
 .community-section {
-  width: 100%;
-  max-width: 1200px;
-  margin: 60px auto;
+  max-width: 1250px;
+  margin: 90px auto;
   padding: 0 20px;
-  box-sizing: border-box;
 }
 
 .community-banner-box {
-  background: #0b1330; /* डार्क नेवी ब्लू बैकग्राउंड */
-  border-radius: 30px; /* परफेक्ट राउंडेड कॉर्नर्स */
-  padding: 50px 60px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 40px;
   position: relative;
   overflow: hidden;
-  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+
+  background: linear-gradient(
+    135deg,
+    #132b8a 0%,
+    #1d278d 45%,
+    #32106c 100%
+  );
+
+  border-radius: 26px;
+
+  padding: 85px 60px;
+
+  text-align: center;
+
+  box-shadow:
+    0 20px 50px rgba(0,0,0,0.15),
+    0 8px 20px rgba(0,0,0,0.08);
 }
 
-/* राइट साइड का वो हल्का सा ग्लॉसी / शाइन इफ़ेक्ट */
-.community-banner-box::after {
-  content: "";
+/* Floating Glow */
+
+.community-mesh-glow {
   position: absolute;
-  top: 0;
-  right: 0;
-  width: 35%;
-  height: 100%;
-  background: linear-gradient(135deg, rgba(255, 255, 255, 0.03) 0%, rgba(255, 255, 255, 0.08) 100%);
-  pointer-events: none;
+  border-radius: 50%;
+  filter: blur(100px);
+  opacity: .15;
 }
 
-/* लेफ्ट साइड का टेक्स्ट कंटेंट */
+.community-glow-1 {
+  width: 280px;
+  height: 280px;
+  background: #ff0055;
+  right: -120px;
+  top: -120px;
+}
+
+.community-glow-2 {
+  width: 250px;
+  height: 250px;
+  background: #4f8cff;
+  left: -100px;
+  bottom: -100px;
+}
+
+/* Content */
+
 .community-content {
-  flex: 1;
-  max-width: 550px;
+  position: relative;
+  z-index: 5;
+  max-width: 800px;
+  margin: auto;
 }
 
 .community-content h2 {
-  color: #ffffff;
-  font-size: 2rem;
-  font-weight: 700;
-  margin-bottom: 12px;
-  font-family: inherit;
+  color: #fff;
+  font-size: 52px;
+  font-weight: 800;
+  margin-bottom: 22px;
+  line-height: 1.15;
 }
 
 .community-content p {
-  color: #a0aec0; /* हल्का ग्रे-ब्लू टेक्स्ट */
-  font-size: 1rem;
-  line-height: 1.6;
-  margin: 0;
+  color: rgba(255,255,255,.85);
+  font-size: 18px;
+  line-height: 1.8;
+  max-width: 700px;
+  margin: auto;
 }
 
-/* राइट साइड का इनपुट और बटन फॉर्म */
-.community-form {
+/* Buttons */
+
+.community-btns {
   display: flex;
-  align-items: center;
-  gap: 16px;
-  flex-shrink: 0;
+  justify-content: center;
+  gap: 18px;
+  margin-top: 40px;
 }
 
-/* ईमेल इनपुट बॉक्स */
-.talent-input {
-  background: rgba(255, 255, 255, 0.07);
-  border: 1px solid rgba(255, 255, 255, 0.15);
-  border-radius: 10px;
-  color: #ffffff;
-  padding: 14px 20px;
-  font-size: 0.95rem;
-  width: 280px;
-  outline: none;
-  transition: all 0.3s ease;
+.community-primary-btn {
+  background: #ff175f;
+  color: white;
+  border: none;
+
+  padding: 16px 34px;
+  border-radius: 12px;
+
+  font-size: 15px;
+  font-weight: 700;
+
+  cursor: pointer;
+  transition: .3s ease;
 }
 
-.talent-input::placeholder {
-  color: #718096;
+.community-primary-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 25px rgba(255,23,95,.35);
 }
 
-.talent-input:focus {
-  border-color: rgba(255, 255, 255, 0.4);
-  background: rgba(255, 255, 255, 0.1);
+.community-secondary-btn {
+  background: transparent;
+  color: white;
+
+  border: 2px solid rgba(255,255,255,.7);
+
+  padding: 16px 34px;
+  border-radius: 12px;
+
+  font-size: 15px;
+  font-weight: 700;
+
+  cursor: pointer;
+  transition: .3s ease;
 }
 
-/* Keep in touch बटन */
+.community-secondary-btn:hover {
+  background: rgba(255,255,255,.08);
+}
+
+/* Mobile */
+
+@media (max-width: 768px) {
+
+  .community-banner-box {
+    padding: 55px 25px;
+  }
+
+  .community-content h2 {
+    font-size: 34px;
+  }
+
+  .community-content p {
+    font-size: 15px;
+  }
+
+  .community-btns {
+    flex-direction: column;
+  }
+
+  .community-primary-btn,
+  .community-secondary-btn {
+    width: 100%;
+  }
+}
+/* ==========================================
+   JOBS SECTION RESPONSIVE FIX
+========================================== */
+
+/* Tablet */
+@media (max-width: 992px) {
+
+  .jobs-container-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 20px;
+    padding: 0 20px;
+  }
+
+  .tabs-filter {
+    width: 100%;
+    overflow-x: auto;
+    flex-wrap: nowrap;
+    scrollbar-width: none;
+  }
+
+  .tabs-filter::-webkit-scrollbar {
+    display: none;
+  }
+
+  .job-row-card {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 20px;
+    padding: 25px;
+  }
+
+  .job-action-group {
+    width: 100%;
+  }
+
+  .view-pos-btn {
+    width: 100%;
+  }
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+
+  .jobs-section {
+    padding: 70px 15px;
+  }
+
+  .jobs-container-header {
+    padding: 0;
+  }
+
+  .title-area h2 {
+    font-size: 32px;
+    line-height: 1.2;
+  }
+
+  .title-area p {
+    font-size: 15px;
+  }
+
+  .tabs-filter {
+    width: 100%;
+    gap: 10px;
+    overflow-x: auto;
+    padding-bottom: 5px;
+  }
+
+  .tab-btn {
+    white-space: nowrap;
+    padding: 10px 18px;
+    font-size: 14px;
+  }
+
+  .jobs-list {
+    padding: 0;
+    gap: 16px;
+  }
+
+  .job-row-card {
+    padding: 20px;
+    border-radius: 16px;
+  }
+
+  .title-badge-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .title-badge-row h3 {
+    font-size: 1.1rem;
+    line-height: 1.4;
+  }
+
+  .job-meta-row {
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .meta-item {
+    font-size: 13px;
+  }
+
+  .loc-badge {
+    font-size: 11px;
+  }
+
+  .view-pos-btn {
+    width: 100%;
+    height: 50px;
+    font-size: 14px;
+  }
+}
+
+/* Small Mobile */
+@media (max-width: 480px) {
+
+  .jobs-section {
+    padding: 60px 12px;
+  }
+
+  .title-area h2 {
+    font-size: 28px;
+  }
+
+  .title-area p {
+    font-size: 14px;
+  }
+
+  .job-row-card {
+    padding: 18px;
+  }
+
+  .title-badge-row h3 {
+    font-size: 1rem;
+  }
+
+  .job-meta-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+
+  .meta-item {
+    width: 100%;
+  }
+
+  .tab-btn {
+    padding: 9px 16px;
+    font-size: 13px;
+  }
+
+  .view-pos-btn {
+    height: 48px;
+  }
+}
+/* ------------------------------------------------------------
+   ANIMATED BUTTON WITH METALLIC REFLECTION SHINE
+------------------------------------------------------------ */
 .talent-submit-btn {
-  background: #a30022; /* स्क्रीनशॉट वाला डार्क रेड शेड */
+  position: relative;
+  background: #e6004d;
   color: #ffffff;
   border: none;
-  border-radius: 10px;
-  padding: 14px 28px;
-  font-size: 0.95rem;
+  padding: 0 26px;
+  height: 100%;
+  font-size: 14.5px;
   font-weight: 600;
+  border-radius: 10px;
   cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
   white-space: nowrap;
-  transition: background 0.3s ease, transform 0.2s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
 }
 
 .talent-submit-btn:hover {
-  background: #bd002b;
+  background: #cc0044;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(230, 0, 77, 0.35);
 }
 
 .talent-submit-btn:active {
-  transform: scale(0.98);
+  transform: translateY(0);
+}
+.culture-btn:active {
+  background: #db0032;
+  color: #fff;
+  border-color: #db0032;
+}
+/* Infinite sliding metallic sheen animation */
+.talent-submit-btn .btn-shine {
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 50%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.25),
+    transparent
+  );
+  transform: skewX(-25deg);
+  animation: buttonLightShine 4s infinite ease-in-out;
 }
 
+@keyframes buttonLightShine {
+  0% { left: -100%; }
+  30%, 100% { left: 150%; }
+}
+
+/* Bottom CV Link Formatting */
+.community-cv-pitch {
+  font-size: 14px;
+  color: #64748b;
+  margin: 0;
+  padding-left: 2px;
+}
+
+.community-cv-link {
+  color: #ffffff;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+  border-bottom: 1.5px solid rgba(255, 255, 255, 0.3);
+  padding-bottom: 2px;
+  transition: all 0.2s ease;
+}
+
+.community-cv-link:hover {
+  color: #e6004d;
+  border-color: #e6004d;
+}
+
+/* ------------------------------------------------------------
+   ADAPTIVE RESPONSIVE GRID CONTROL
+------------------------------------------------------------ */
+@media (max-width: 992px) {
+  .community-banner-box {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 45px;
+    gap: 35px;
+  }
+  .community-form-wrapper {
+    max-width: 100%;
+  }
+}
+
+@media (max-width: 480px) {
+  .community-banner-box {
+    padding: 30px 20px;
+  }
+  .community-content h2 {
+    font-size: 28px;
+  }
+  .community-form {
+    flex-direction: column;
+    height: auto;
+    background: transparent;
+    border: none;
+    padding: 0;
+    gap: 12px;
+  }
+  .talent-input {
+    width: 100%;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    padding: 16px;
+    border-radius: 12px;
+    height: 54px;
+  }
+  .talent-submit-btn {
+    width: 100%;
+    height: 50px;
+    border-radius: 12px;
+  }
+}
 /* ==========================================================================
    RESPONSIVE DESIGN (MOBILE & TABLET)
    ========================================================================== */
@@ -677,5 +1048,363 @@
   .talent-submit-btn {
     width: 100%;
     text-align: center;
+  }
+}
+/* ============================================================
+   GLOBAL RESPONSIVENESS CAPABILITIES (100% Mobile Friendly)
+============================================================ */
+
+/* Medium Devices (Tablets, 1024px and below) */
+@media (max-width: 1024px) {
+  .hero-container {
+    flex-direction: column;
+    text-align: center;
+    gap: 50px;
+  }
+  .hero-text-side {
+    max-width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  .hero-text-side h1 { 
+    font-size: 42px; 
+  }
+  
+  .ecosystem-container {
+    flex-direction: column;
+    gap: 40px;
+  }
+  
+  .values-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  
+  .jobs-container-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 20px;
+  }
+  
+  .community-banner-box {
+    flex-direction: column;
+    padding: 40px 30px;
+    text-align: center;
+  }
+  .community-content p { 
+    max-width: 100%; 
+  }
+  .community-form-wrapper { 
+    width: 100%; 
+  }
+}
+
+/* Mobile Devices (Smartphones, 768px and below) */
+@media (max-width: 768px) {
+  .career-hero, .ecosystem-section, .values-section, .jobs-section, .community-section, .faq-section {
+    padding-left: 5%;
+    padding-right: 5%;
+  }
+  
+  .hero-text-side h1 { 
+    font-size: 34px; 
+  }
+  .hero-text-side p { 
+    font-size: 16px; 
+  }
+  .hero-actions { 
+    width: 100%; 
+    flex-direction: column; 
+    gap: 12px; 
+  }
+  .explore-btn, .culture-btn { 
+    width: 100%; 
+    max-width: 320px; 
+  }
+  
+  .ecosystem-info h2 { 
+    font-size: 28px; 
+  }
+  .ecosystem-gallery {
+    flex-direction: column; /* Images stack vertically on mobile */
+    width: 100%;
+  }
+  .large-box, .code-box, .glass-box, .floor-box {
+    height: 200px; /* Uniform height adjustments for smaller dimensions */
+  }
+  
+  .values-header h2 { 
+    font-size: 28px; 
+  }
+  .values-grid {
+    grid-template-columns: 1fr; /* Single column flow layout */
+    gap: 20px;
+  }
+  
+  .title-area h2 { 
+    font-size: 28px; 
+  }
+  
+  .job-row-card {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 20px;
+    gap: 16px;
+  }
+  .job-action-group {
+    width: 100%;
+  }
+  .view-pos-btn {
+    width: 100%;
+    text-align: center;
+  }
+  
+  .community-banner-box h2 { 
+    font-size: 26px; 
+  }
+  .community-form {
+    flex-direction: column;
+    background: transparent;
+    border: none;
+    padding: 0;
+    gap: 12px;
+  }
+  .talent-input {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 10px;
+    width: 100%;
+    box-sizing: border-box;
+  }
+  .talent-submit-btn {
+    width: 100%;
+  }
+  
+  .faq-section h2 { 
+    font-size: 26px; 
+  }
+  .faq-item summary { 
+    padding: 16px; 
+    font-size: 15px; 
+  }
+  .faq-item p { 
+    padding: 0 16px 16px 16px; 
+    font-size: 14px; 
+  }
+}
+
+
+/* ==========================================================
+   FINAL MOBILE RESPONSIVE FIX
+   Paste at the END of CSS
+========================================================== */
+
+@media (max-width: 1024px) {
+
+  .hero-container,
+  .ecosystem-container {
+    grid-template-columns: 1fr;
+    gap: 40px;
+    text-align: center;
+  }
+
+  .career-hero h1 {
+    font-size: 2.8rem;
+  }
+
+  .career-hero p {
+    margin: 0 auto 30px;
+  }
+
+  .hero-actions {
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .ecosystem-info {
+    order: 1;
+  }
+
+  .ecosystem-gallery {
+    order: 2;
+  }
+
+  .values-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+
+  .career-hero {
+    padding: 70px 20px;
+  }
+
+  .career-hero h1 {
+    font-size: 2.2rem;
+  }
+
+  .career-hero p {
+    font-size: 1rem;
+  }
+
+  .hero-actions {
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .explore-btn,
+  .culture-btn {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .ecosystem-section,
+  .values-section,
+  .jobs-section {
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+
+  .ecosystem-container {
+    grid-template-columns: 1fr;
+  }
+
+  .ecosystem-gallery {
+    grid-template-columns: 1fr;
+  }
+
+  .gallery-left,
+  .gallery-right {
+    gap: 15px;
+  }
+
+  .large-box,
+  .code-box,
+  .glass-box,
+  .floor-box {
+    height: 220px;
+  }
+
+  .values-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .value-card {
+    padding: 25px;
+  }
+
+  .jobs-container-header {
+    padding: 0 20px;
+  }
+
+  .tabs-filter {
+    width: 100%;
+    overflow-x: auto;
+    padding-bottom: 5px;
+  }
+
+  .jobs-list {
+    padding: 0 20px;
+  }
+
+  .job-row-card {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 20px;
+    padding: 25px;
+  }
+
+  .job-meta-row {
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .view-pos-btn {
+    width: 100%;
+  }
+
+  .community-banner-box {
+    padding: 30px 20px;
+  }
+
+  .community-content h2 {
+    font-size: 28px;
+  }
+
+  .community-form {
+    flex-direction: column;
+    background: transparent;
+    border: none;
+    padding: 0;
+    height: auto;
+    gap: 12px;
+  }
+
+  .talent-input {
+    width: 100%;
+    height: 52px;
+    padding: 14px;
+    border-radius: 10px;
+    border: 1px solid rgba(255,255,255,0.1) !important;
+    background: rgba(255,255,255,0.05) !important;
+  }
+
+  .talent-submit-btn {
+    width: 100%;
+    height: 52px;
+  }
+
+  .future-section-container {
+    padding: 0 20px;
+  }
+
+  .future-section-container h1 {
+    font-size: 32px;
+  }
+}
+
+@media (max-width: 480px) {
+
+  .career-hero h1 {
+    font-size: 1.8rem;
+    line-height: 1.3;
+  }
+
+  .future-section-container h1 {
+    font-size: 28px;
+  }
+
+  .values-header h2,
+  .ecosystem-info h2,
+  .title-area h2,
+  .community-content h2 {
+    font-size: 24px;
+  }
+
+  .job-row-card {
+    padding: 20px;
+  }
+
+  .title-badge-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+
+  .title-badge-row h3 {
+    font-size: 1.1rem;
+  }
+
+  .community-section {
+    padding: 0 15px;
+  }
+
+  .community-banner-box {
+    border-radius: 18px;
+  }
+
+  .value-card {
+    padding: 20px;
   }
 }

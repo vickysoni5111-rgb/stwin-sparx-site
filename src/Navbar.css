@@ -301,3 +301,16 @@
         text-align:center;
     }
 }
+/* ============================================================
+   ACTIVE PAGE UNDERLINE (Bina baaki code ko chede)
+============================================================ */
+
+/* Jab a tag par .active class ho, tab color change ho */
+.nav-links a.active {
+    color: #e11d48;
+}
+
+/* Jab a tag par .active class ho, tab underline permanently 100% dikhe */
+.nav-links a.active::after {
+    width: 100%;
+}
